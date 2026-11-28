@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F6F5C">
+<title>Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F4;--ink:#1B1F1D;--mut:#5B6460;--line:#D5DAD4;--card:#FFFFFF;--green:#1F6F5C;--green-d:#1F5A4B;--green-l:#E3F0EC;--amber:#FDF1D8;--amber-t:#7A4A00;--red:#C2410C;--red-l:#FBE7DF}
+*{box-sizing:border-box}
+body{margin:0;background:#E9ECE7;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+button,input{font-family:inherit;font-size:16px}
+.disp{font-family:'Bricolage Grotesque','DM Sans',sans-serif}
+.ur,.ur *{font-family:'Noto Naskh Arabic','DM Sans',system-ui,sans-serif !important}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.wrap{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1;min-width:0}
+.btn{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.dng{color:var(--red);border-color:#E6B8A5}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.ib{width:48px;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mut{color:var(--mut);font-size:13px}
+.h1{font-size:22px;font-weight:700;margin:0}
+.banner{padding:12px 14px;border-radius:16px;display:flex;gap:12px;align-items:flex-start}
+.banner b{font-size:15px;display:block}
+.banner span{font-size:13px;line-height:1.4}
+.item{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.item.off{opacity:.55}
+.price{font-weight:700;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:linear-gradient(to top,var(--bg) 70%,rgba(246,247,244,0))}
+.track{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ink);color:#fff;cursor:pointer;border:0;text-align:start;width:100%}
+.track.ready{background:var(--green)}
+.dot{width:10px;height:10px;border-radius:5px;background:#fff;flex:none}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.opt button.on{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+input.f{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:start}
+input.f:focus{outline:2px solid var(--green);border-color:var(--green)}
+label.l{font-size:13px;font-weight:600;color:var(--mut)}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--green)}
+.big{font-size:44px;font-weight:700;line-height:1}
+.pm{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;width:100%;font-weight:600;text-align:start}
+.pm.on{border-color:var(--green);background:var(--green-l)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:9;max-width:90%}
+.sandbox{border:1.5px dashed #9AA39E;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.qr{font:12px/1.4 monospace;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;direction:ltr;text-align:left}
+.ur .qr{direction:ltr}
+.flip{display:inline-block}.ur .flip{transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const $app = document.getElementById('app');
+const slug = (location.pathname.match(/^\/c\/([^/]+)/) || [])[1] || 'demo';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (!res.ok) { const e = new Error(data?.error?.message || 'Something went wrong'); e.code = data?.error?.code; e.status = res.status; e.details = data?.error?.details; throw e; }
+  return data;
+}
+
+/* ---------- translations (Urdu wording should be reviewed by a native speaker) ---------- */
+const STR = {
+  en: {
+    track: 'My orders', menu: 'Menu', all: 'All', add: 'Add', soldOut: 'Sold out', wait: (m) => `Ready in about ${m} min`, cart: 'Your order', viewCart: 'View order',
+    customize: 'Customize', addToCart: 'Add to order', qty: 'Quantity', subtotal: 'Subtotal', tax: 'Tax', total: 'Total', empty: 'Your order is empty. Pick something from the menu.',
+    phone: 'Mobile number', phoneHint: 'We send the “ready” alert here (WhatsApp, or SMS if WhatsApp is not available).', name: 'Name (optional)', table: (t) => `Table ${t}`, notTable: 'Not your table?', tableNeeded: 'Scan the QR code on your table to order.',
+    useCredit: (a) => `Use my Rs. ${a} credit`, payOnline: 'Pay now', payCounter: 'Pay at the counter', payCounterHint: 'We start your order as soon as the cashier takes payment.',
+    pay: (a) => `Pay Rs. ${a}`, placeCounter: 'Place order', saveChanges: 'Save changes', back: 'Back', wallet: 'Wallet mobile number', walletHint: 'The number of your JazzCash / Easypaisa account.',
+    waitingConfirm: 'Waiting for payment confirmation…', approve: 'Approve the payment', scanRaast: 'Pay with your banking app', ref: 'Reference',
+    sandbox: 'Test mode', simSuccess: 'Simulate successful payment', simFail: 'Simulate failed payment', card: 'Card number', cardTest: 'Test card — no real money moves.',
+    st_awaiting: 'Waiting for payment', st_received: 'Order received', st_preparing: 'Being prepared', st_ready: 'Ready', st_collected: 'Collected', st_cancelled: 'Cancelled',
+    readyTitle: (n) => `${n} is ready`, pickup: 'Pick up at the counter', stays: 'It stays at the pickup counter until you collect it.', toTable: (t) => `On its way to Table ${t}`,
+    showNumber: (n) => `Show order ${n} at the counter`, payBy: 'Pay within', unpaidNote: 'Your order starts only after payment. Unpaid orders are cancelled automatically.',
+    edit: 'Edit order', cancel: 'Cancel order', confirmCancel: 'Cancel this order? Any money paid comes back as credit for your next order.', keep: 'Keep order', yesCancel: 'Yes, cancel',
+    atCounter: 'Preparation has started. For changes or cancellation please ask at the counter.', credit: (a) => `Rs. ${a} credit added for your next order.`,
+    minLeft: (m) => `About ${m} min`, almost: 'Almost ready', placed: 'Placed', none: 'No orders yet.', active: 'In progress', past: 'Earlier today', openOrder: 'Open',
+    closedT: 'Ordering is paused', closedB: 'Please order at the counter.', offT: 'Online ordering is unavailable', offB: 'The café can’t receive online orders right now. Please order at the counter.', busyT: 'We’re busy right now', busyB: (m) => `Orders are taking about ${m} min longer than usual.`,
+    wifi: 'Need Wi-Fi? Free for customers.', show: 'Show', hide: 'Hide', network: 'Network', password: 'Password',
+    orders: (n) => `${n} orders`, preparingMin: (m) => `Preparing · ~${m} min`, notFound: 'Café not found.', retry: 'Try again', lang: 'اردو', lowSignal: 'You seem to be offline. Reconnect to keep tracking.',
+    refunds: 'Refund', due: 'Still to pay', paid: 'Paid',
+  },
+  ur: {
+    track: 'میرے آرڈر', menu: 'مینو', all: 'سب', add: 'شامل کریں', soldOut: 'ختم ہو گیا', wait: (m) => `تقریباً ${m} منٹ میں تیار`, cart: 'آپ کا آرڈر', viewCart: 'آرڈر دیکھیں',
+    customize: 'اپنی پسند', addToCart: 'آرڈر میں شامل کریں', qty: 'تعداد', subtotal: 'کل رقم (ٹیکس کے بغیر)', tax: 'ٹیکس', total: 'کل', empty: 'آپ کا آرڈر خالی ہے۔ مینو سے کچھ چنیں۔',
+    phone: 'موبائل نمبر', phoneHint: 'تیار ہونے کا الرٹ اسی نمبر پر بھیجا جائے گا (واٹس ایپ، یا واٹس ایپ نہ ہو تو ایس ایم ایس)۔', name: 'نام (اختیاری)', table: (t) => `ٹیبل ${t}`, notTable: 'یہ آپ کا ٹیبل نہیں؟', tableNeeded: 'آرڈر کے لیے اپنے ٹیبل پر لگا QR کوڈ اسکین کریں۔',
+    useCredit: (a) => `میرا Rs. ${a} کریڈٹ استعمال کریں`, payOnline: 'ابھی ادائیگی کریں', payCounter: 'کاؤنٹر پر ادائیگی', payCounterHint: 'کیشیئر کے ادائیگی لیتے ہی آپ کا آرڈر شروع ہو جائے گا۔',
+    pay: (a) => `Rs. ${a} ادا کریں`, placeCounter: 'آرڈر دیں', saveChanges: 'تبدیلیاں محفوظ کریں', back: 'واپس', wallet: 'والٹ کا موبائل نمبر', walletHint: 'آپ کے جاز کیش / ایزی پیسہ اکاؤنٹ کا نمبر۔',
+    waitingConfirm: 'ادائیگی کی تصدیق کا انتظار ہے…', approve: 'ادائیگی منظور کریں', scanRaast: 'اپنی بینکنگ ایپ سے ادائیگی کریں', ref: 'حوالہ نمبر',
+    sandbox: 'ٹیسٹ موڈ', simSuccess: 'کامیاب ادائیگی کا ٹیسٹ', simFail: 'ناکام ادائیگی کا ٹیسٹ', card: 'کارڈ نمبر', cardTest: 'ٹیسٹ کارڈ — کوئی اصل رقم نہیں کٹتی۔',
+    st_awaiting: 'ادائیگی کا انتظار', st_received: 'آرڈر موصول ہو گیا', st_preparing: 'تیار ہو رہا ہے', st_ready: 'تیار ہے', st_collected: 'وصول کر لیا', st_cancelled: 'منسوخ',
+    readyTitle: (n) => `${n} تیار ہے`, pickup: 'پک اپ کاؤنٹر سے وصول کریں', stays: 'جب تک آپ وصول نہ کریں یہ پک اپ کاؤنٹر پر رکھا رہے گا۔', toTable: (t) => `ٹیبل ${t} پر آ رہا ہے`,
+    showNumber: (n) => `کاؤنٹر پر آرڈر ${n} دکھائیں`, payBy: 'ادائیگی کی مہلت', unpaidNote: 'آپ کا آرڈر ادائیگی کے بعد ہی شروع ہوگا۔ بغیر ادائیگی کے آرڈر خود بخود منسوخ ہو جاتے ہیں۔',
+    edit: 'آرڈر میں تبدیلی', cancel: 'آرڈر منسوخ کریں', confirmCancel: 'یہ آرڈر منسوخ کریں؟ ادا کی گئی رقم آپ کے اگلے آرڈر کے لیے کریڈٹ بن جائے گی۔', keep: 'آرڈر رکھیں', yesCancel: 'ہاں، منسوخ کریں',
+    atCounter: 'تیاری شروع ہو چکی ہے۔ تبدیلی یا منسوخی کے لیے براہ کرم کاؤنٹر پر بتائیں۔', credit: (a) => `آپ کے اگلے آرڈر کے لیے Rs. ${a} کریڈٹ شامل ہو گیا۔`,
+    minLeft: (m) => `تقریباً ${m} منٹ`, almost: 'تقریباً تیار', placed: 'آرڈر کیا گیا', none: 'ابھی کوئی آرڈر نہیں۔', active: 'جاری', past: 'آج پہلے', openOrder: 'کھولیں',
+    closedT: 'آرڈرنگ عارضی طور پر بند ہے', closedB: 'براہ کرم کاؤنٹر پر آرڈر دیں۔', offT: 'آن لائن آرڈرنگ دستیاب نہیں', offB: 'کیفے اس وقت آن لائن آرڈر وصول نہیں کر سکتا۔ براہ کرم کاؤنٹر پر آرڈر دیں۔', busyT: 'ابھی رش ہے', busyB: (m) => `آرڈرز میں معمول سے تقریباً ${m} منٹ زیادہ لگ رہے ہیں۔`,
+    wifi: 'وائی فائی چاہیے؟ گاہکوں کے لیے مفت۔', show: 'دکھائیں', hide: 'چھپائیں', network: 'نیٹ ورک', password: 'پاس ورڈ',
+    orders: (n) => `${n} آرڈر`, preparingMin: (m) => `تیار ہو رہا ہے · ~${m} منٹ`, notFound: 'کیفے نہیں ملا۔', retry: 'دوبارہ کوشش کریں', lang: 'English', lowSignal: 'آپ آف لائن لگتے ہیں۔ ٹریکنگ جاری رکھنے کے لیے دوبارہ جڑیں۔',
+    refunds: 'رقم واپسی', due: 'ادا کرنا باقی', paid: 'ادا شدہ',
+  },
+};
+const OPT_UR = {};  // option labels come from the server (labelUr)
+
+/* ---------- state ---------- */
+const S = {
+  lang: store.get('cq.lang', navigator.language && navigator.language.startsWith('ur') ? 'ur' : 'en'),
+  cafe: null, cafeErr: null, screen: 'menu', cat: null, wifiOpen: false, toast: null, busy: false, err: null,
+  item: null, draft: null,            // customize
+  cart: store.get('cq.cart.' + slug, []), editing: null,   // editing = order token
+  phone: store.get('cq.phone', ''), name: store.get('cq.name', ''), useCredit: false, credit: 0, method: 'counter',
+  table: null, tokens: store.get('cq.orders.' + slug, []), orders: {}, cur: null, payUi: null, confirmCancel: false, online: true,
+};
+(function initTable() {
+  const t = new URLSearchParams(location.search).get('t');
+  try { if (t) sessionStorage.setItem('cq.table.' + slug, t); S.table = sessionStorage.getItem('cq.table.' + slug); } catch { S.table = t; }
+})();
+const T = () => STR[S.lang];
+const money = (n) => `<span class="num">Rs. ${Number(n).toLocaleString('en-US')}</span>`;
+const moneyT = (n) => `Rs. ${Number(n).toLocaleString('en-US')}`;
+const nm = (x) => (S.lang === 'ur' && (x.nameUr || x.name_ur)) || x.name;
+const setState = (p) => { Object.assign(S, p); render(); };
+const toast = (msg) => { S.toast = msg; render(); setTimeout(() => { if (S.toast === msg) { S.toast = null; render(); } }, 2600); };
+const persistCart = () => store.set('cq.cart.' + slug, S.cart);
+
+/* ---------- data ---------- */
+async function loadCafe() {
+  try {
+    S.cafe = await api('GET', `/api/cafes/${slug}`);
+    S.cafeErr = null; S.online = true;
+    document.title = S.cafe.name;
+    if (!S.cat) S.cat = 'all';
+  } catch (e) { if (e.status === 404) S.cafeErr = 'notFound'; else S.online = false; }
+}
+async function loadOrders() {
+  if (!S.tokens.length) return;
+  try {
+    const { orders } = await api('GET', '/api/orders?tokens=' + encodeURIComponent(S.tokens.join(',')));
+    const prev = S.orders;
+    S.orders = Object.fromEntries(orders.map((o) => [o.token, o]));
+    for (const o of orders) if (prev[o.token] && prev[o.token].status !== 'ready' && o.status === 'ready') { try { navigator.vibrate?.([200, 100, 200]); } catch {} }
+    S.online = true;
+  } catch { S.online = false; }
+}
+const liveOrders = () => S.tokens.map((t) => S.orders[t]).filter(Boolean);
+const isActive = (o) => ['awaiting_payment', 'received', 'preparing', 'ready'].includes(o.status);
+async function refresh() { await Promise.all([loadCafe(), loadOrders()]); render(); }
+
+let es = {};
+function listen() {
+  for (const t of S.tokens) {
+    if (es[t] || !window.EventSource) continue;
+    const src = new EventSource(`/api/orders/${t}/events`);
+    src.onmessage = () => refresh();
+    src.onerror = () => {};
+    es[t] = src;
+  }
+  if (!es.cafe && window.EventSource) { es.cafe = new EventSource(`/api/cafes/${slug}/events`); es.cafe.onmessage = () => refresh(); es.cafe.onerror = () => {}; }
+}
+function remember(token) {
+  if (!S.tokens.includes(token)) { S.tokens = [token, ...S.tokens].slice(0, 10); store.set('cq.orders.' + slug, S.tokens); }
+  listen();
+}
+
+/* ---------- pricing (display only; the server recalculates) ---------- */
+function unitPrice(item, opts) { let p = item.basePrice; for (const g of item.options) { const ch = g.choices.find((c) => c.key === opts[g.key]); if (ch) p += ch.delta || 0; } return p; }
+function defaults(item) { const o = {}; for (const g of item.options) { const d = g.choices.find((c) => c.default); if (d) o[g.key] = d.key; } return o; }
+const cartSub = () => S.cart.reduce((s, l) => s + l.unit * l.qty, 0);
+const cartTax = () => Math.round(cartSub() * (S.cafe?.taxRate ?? 0));
+const lineDesc = (item, opts, lang) => item.options.map((g) => { const ch = g.choices.find((c) => c.key === opts[g.key]); return ch ? (lang === 'ur' && ch.label_ur) || ch.label : null; }).filter(Boolean).join(' · ');
+const orderLineDesc = (l) => (l.optionLabels || []).map((x) => (S.lang === 'ur' && x.ur) || x.en).join(' · ');
+const accepting = () => S.cafe && S.cafe.acceptingOrders;
+
+/* ---------- views ---------- */
+function banner() {
+  const c = S.cafe, t = T();
+  if (!c) return '';
+  const wrap = (bg, fg, ttl, body) => `<div class="banner" role="status" style="background:${bg};color:${fg}"><div><b>${esc(ttl)}</b><span>${esc(body)}</span></div></div>`;
+  if (c.status === 'closed') return wrap('#FBE7DF', '#7C2D12', t.closedT, c.pauseMessage || t.closedB);
+  if (c.status === 'offline') return wrap('#FBE7DF', '#7C2D12', t.offT, c.pauseMessage || t.offB);
+  if (c.status === 'busy') return wrap('#FDF1D8', '#7A4A00', t.busyT, t.busyB(c.busyExtraMin));
+  return '';
+}
+function wifiBox() {
+  const c = S.cafe, t = T();
+  if (!c?.wifi || !accepting()) return '';
+  return `<div class="card" style="background:var(--green-l);border-color:#C5DDD5"><div class="row"><span class="sp mut" style="color:#1F5A4B">${esc(t.wifi)}</span><button class="btn" data-a="wifi" style="min-height:44px">${S.wifiOpen ? t.hide : t.show}</button></div>
+    ${S.wifiOpen ? `<div class="row"><span class="mut sp">${t.network}</span><b class="num">${esc(c.wifi.ssid)}</b></div><div class="row"><span class="mut sp">${t.password}</span><b class="num">${esc(c.wifi.password || '')}</b></div>` : ''}</div>`;
+}
+function header(title, back) {
+  const t = T();
+  const unread = liveOrders().some((o) => isActive(o));
+  return `<div class="wrap" style="padding-bottom:4px"><div class="row">
+    ${back ? `<button class="btn ib" data-a="${back}" aria-label="${t.back}"><span class="flip">←</span></button>` : `<div class="disp" style="width:40px;height:40px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none">${esc((S.cafe?.name || 'C')[0])}</div>`}
+    <div class="sp"><div class="disp" style="font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title ?? S.cafe?.name ?? '')}</div>${back ? '' : `<div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(S.cafe?.tagline || '')}</div>`}</div>
+    <button class="btn" data-a="lang" style="padding:0 14px">🌐 ${t.lang}</button>
+    <button class="btn ib" data-a="goTrack" aria-label="${t.track}" style="position:relative">🧾${unread ? '<i style="position:absolute;top:8px;inset-inline-end:8px;width:11px;height:11px;border-radius:6px;background:var(--red);border:2px solid #fff"></i>' : ''}</button>
+  </div></div>`;
+}
+const statusLabel = (o) => ({ awaiting_payment: T().st_awaiting, received: T().st_received, preparing: T().st_preparing, ready: T().st_ready, collected: T().st_collected, cancelled: T().st_cancelled }[o.status]);
+function minsLeft(o) { if (!o.etaAt) return null; const m = Math.ceil((o.etaAt - Date.now()) / 60000); return m; }
+
+function trackingBar() {
+  const t = T();
+  const act = liveOrders().filter(isActive);
+  if (!act.length) return '';
+  const ready = act.find((o) => o.status === 'ready');
+  const o = ready || act[0];
+  let main, sub, cls = '';
+  if (ready) { cls = 'ready'; main = t.readyTitle(`<span class="num">${esc(o.number)}</span>`); sub = o.table ? t.toTable(o.table) : t.pickup; }
+  else if (o.status === 'awaiting_payment') { main = `<span class="num">${esc(o.number)}</span> · ${t.st_awaiting}`; sub = t.unpaidNote; }
+  else { const m = minsLeft(o); main = `<span class="num">${esc(o.number)}</span> · ${statusLabel(o)}`; sub = m && m > 0 ? t.minLeft(m) : t.almost; }
+  if (act.length > 1 && !ready) { main = t.orders(act.length); sub = `<span class="num">${esc(o.number)}</span> · ${statusLabel(o)}`; }
+  return `<button class="track ${cls}" data-a="${act.length > 1 ? 'goTrack' : 'openOrder'}" data-t="${esc(o.token)}"><i class="dot"></i><div class="sp"><div style="font-weight:700;font-size:15px">${main}</div><div style="font-size:12px;opacity:.9">${sub}</div></div><span class="flip">›</span></button>`;
+}
+
+function viewMenu() {
+  const t = T(), c = S.cafe;
+  const cats = ['all', ...new Set(c.menu.map((m) => m.category))];
+  const items = c.menu.filter((m) => S.cat === 'all' || m.category === S.cat);
+  const n = S.cart.reduce((s, l) => s + l.qty, 0);
+  const tableMissing = c.serviceMode === 'table' && !S.table;
+  return `${header()}
+  <div class="wrap">${banner()}${tableMissing ? `<div class="banner" style="background:var(--amber);color:var(--amber-t)"><span>${t.tableNeeded}</span></div>` : ''}${wifiBox()}
+    ${c.serviceMode === 'table' && S.table ? `<div class="mut"><b>${t.table(esc(S.table))}</b></div>` : ''}
+    <div class="chips">${cats.map((k) => `<button class="chip ${S.cat === k ? 'on' : ''}" data-a="cat" data-k="${esc(k)}">${k === 'all' ? t.all : esc(k)}</button>`).join('')}</div>
+    ${items.map((m) => { const off = !m.available || !accepting() || tableMissing; return `<div class="item ${off ? 'off' : ''}"><div class="sp"><div style="font-weight:700">${esc(nm(m))}</div><div class="mut">${esc((S.lang === 'ur' && m.descriptionUr) || m.description || '')}</div><div class="price" style="margin-top:4px">${money(m.basePrice)}</div></div>
+      ${!m.available ? `<span class="mut">${t.soldOut}</span>` : `<button class="btn pri" data-a="open" data-i="${m.id}" ${off ? 'disabled' : ''}>${t.add}</button>`}</div>`; }).join('')}
+  </div>
+  <div class="bar">${trackingBar()}${n && accepting() ? `<button class="btn pri block" data-a="goCart" style="justify-content:space-between;padding:0 20px"><span>${t.viewCart} · ${n}</span>${money(cartSub() + cartTax())}</button>` : ''}</div>`;
+}
+
+function viewCustomize() {
+  const t = T(), it = S.item, d = S.draft;
+  const unit = unitPrice(it, d.options);
+  return `${header(nm(it), 'closeItem')}
+  <div class="wrap"><div class="mut">${esc((S.lang === 'ur' && it.descriptionUr) || it.description || '')}</div>
+    ${it.options.map((g) => `<div class="card"><b>${esc((S.lang === 'ur' && g.label_ur) || g.label)}</b><div class="opt">${g.choices.map((ch) => `<button class="${d.options[g.key] === ch.key ? 'on' : ''}" data-a="opt" data-g="${esc(g.key)}" data-c="${esc(ch.key)}">${esc((S.lang === 'ur' && ch.label_ur) || ch.label)}${ch.delta ? ` <span class="num">${ch.delta > 0 ? '+' : '−'}${Math.abs(ch.delta)}</span>` : ''}</button>`).join('')}</div></div>`).join('')}
+    <div class="card"><div class="row"><b class="sp">${t.qty}</b><div class="qty"><button data-a="dq" data-d="-1" aria-label="−">−</button><b class="num">${d.qty}</b><button data-a="dq" data-d="1" aria-label="+">+</button></div></div></div>
+  </div>
+  <div class="bar"><button class="btn pri block" data-a="addLine" style="justify-content:space-between;padding:0 20px"><span>${t.addToCart}</span>${money(unit * d.qty)}</button></div>`;
+}
+
+function viewCart() {
+  const t = T(), c = S.cafe;
+  const editing = S.editing;
+  const sub = cartSub(), tax = cartTax();
+  const methods = c.paymentMethods;
+  const tableMissing = c.serviceMode === 'table' && !S.table;
+  const canPlace = S.cart.length && accepting() && !tableMissing && !S.busy && (editing || /^(\+?92|0)?3\d{9}$/.test(S.phone.replace(/[\s-]/g, '')));
+  const chosen = S.method;
+  let cta = '';
+  if (editing) cta = `<button class="btn pri block" data-a="saveEdit" ${S.cart.length && !S.busy ? '' : 'disabled'}>${t.saveChanges}</button>`;
+  else cta = `<button class="btn pri block" data-a="place" ${canPlace ? '' : 'disabled'} style="justify-content:space-between;padding:0 20px"><span>${chosen === 'counter' ? t.placeCounter : t.pay('')}</span>${money(Math.max(0, sub + tax - (S.useCredit ? Math.min(S.credit, sub + tax) : 0)))}</button>`;
+  return `${header(t.cart, 'goMenu')}
+  <div class="wrap">${banner()}${S.err ? `<div class="banner" style="background:var(--red-l);color:#7C2D12"><span>${esc(S.err)}</span></div>` : ''}
+    ${S.cart.length ? S.cart.map((l, i) => `<div class="card"><div class="row"><div class="sp"><b>${esc(nm(l))}</b><div class="mut">${esc(l.desc)}</div></div><div>${money(l.unit * l.qty)}</div></div>
+      <div class="row"><div class="qty"><button data-a="cq" data-i="${i}" data-d="-1">−</button><b class="num">${l.qty}</b><button data-a="cq" data-i="${i}" data-d="1">+</button></div><span class="sp"></span><button class="btn" data-a="rm" data-i="${i}" style="min-height:40px">✕</button></div></div>`).join('')
+      : `<div class="card mut">${t.empty}</div>`}
+    ${S.cart.length ? `<div class="card"><div class="row"><span class="sp mut">${t.subtotal}</span>${money(sub)}</div><div class="row"><span class="sp mut">${t.tax} (${Math.round(c.taxRate * 100)}%)</span>${money(tax)}</div><div class="row"><b class="sp">${t.total}</b><b>${money(sub + tax)}</b></div></div>` : ''}
+    ${c.serviceMode === 'table' ? `<div class="card"><div class="row"><b class="sp">${S.table ? t.table(esc(S.table)) : t.tableNeeded}</b>${S.table ? `<button class="btn" data-a="notTable" style="min-height:40px">${t.notTable}</button>` : ''}</div></div>` : ''}
+    ${!editing && S.cart.length ? `<div class="card"><label class="l" for="ph">${t.phone}</label><input id="ph" class="f" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" value="${esc(S.phone)}" data-in="phone"><span class="mut">${t.phoneHint}</span>
+        <label class="l" for="nm">${t.name}</label><input id="nm" class="f" autocomplete="name" value="${esc(S.name)}" data-in="name" maxlength="40"></div>
+      ${S.credit > 0 ? `<label class="card row" style="flex-direction:row;cursor:pointer"><input type="checkbox" data-a="credit" ${S.useCredit ? 'checked' : ''} style="width:22px;height:22px"><span class="sp"><b>${t.useCredit(S.credit)}</b></span></label>` : ''}
+      <div class="card"><b>${t.payOnline}</b>${methods.map((m) => `<button class="pm ${chosen === m.id ? 'on' : ''}" data-a="method" data-m="${m.id}">${esc((S.lang === 'ur' && m.labelUr) || m.label)}</button>`).join('')}
+        <button class="pm ${chosen === 'counter' ? 'on' : ''}" data-a="method" data-m="counter"><span class="sp">${t.payCounter}<div class="mut" style="font-weight:400">${t.payCounterHint}</div></span></button></div>` : ''}
+  </div>
+  <div class="bar">${S.cart.length ? cta : ''}${editing ? `<button class="btn block" data-a="cancelEdit">${t.back}</button>` : trackingBar()}</div>`;
+}
+
+function viewPay() {
+  const t = T(), p = S.payUi, o = S.orders[p.token];
+  if (!o) return '';
+  const body = !p.instructions ? (p.method === 'jazzcash' || p.method === 'easypaisa'
+    ? `<label class="l" for="w">${t.wallet}</label><input id="w" class="f" inputmode="tel" placeholder="03XX XXXXXXX" value="${esc(p.wallet || '')}" data-in="wallet"><span class="mut">${t.walletHint}</span><button class="btn pri block" data-a="startPay" ${S.busy ? 'disabled' : ''}>${t.pay(o.due)}</button>`
+    : `<button class="btn pri block" data-a="startPay" ${S.busy ? 'disabled' : ''}>${t.pay(o.due)}</button>`) : instructionsView(p, o);
+  return `${header(t.pay(o.due), 'openOrderBack')}<div class="wrap">${S.err ? `<div class="banner" style="background:var(--red-l);color:#7C2D12"><span>${esc(S.err)}</span></div>` : ''}<div class="card"><div class="row"><b class="sp">${money(o.due)}</b><span class="mut num">${esc(o.number)}</span></div>${body}</div></div>`;
+}
+function instructionsView(p, o) {
+  const t = T(), i = p.instructions;
+  const m = S.cafe.paymentMethods.find((x) => x.id === p.method);
+  const sbx = m && m.mode === 'sandbox';
+  let html = '';
+  if (i.type === 'qr') html = `<b>${t.scanRaast}</b><div class="qr">${esc(i.payload)}</div><div class="mut">${t.ref}: <b class="num">${esc(i.reference)}</b></div>`;
+  else if (i.type === 'wallet_push') html = `<b>${t.approve}</b><div>${esc(i.message)}</div><div class="mut num">${esc(i.walletNumber)}</div>`;
+  else html = `<b>${esc(i.message)}</b>${sbx ? `<label class="l">${t.card}</label><input class="f" value="4242 4242 4242 4242" readonly style="direction:ltr"><span class="mut">${t.cardTest}</span>` : ''}`;
+  if (!sbx && i.type === 'redirect' && i.url) html += `<a class="btn pri block" href="${esc(i.url)}">${t.pay(o.due)}</a>`;
+  html += `<div class="row mut"><span>⏳</span><span>${t.waitingConfirm}</span></div>`;
+  if (sbx) html += `<div class="sandbox"><b>${t.sandbox}</b><button class="btn pri block" data-a="sim" data-o="success">${t.simSuccess}</button><button class="btn block" data-a="sim" data-o="fail">${t.simFail}</button></div>`;
+  return html;
+}
+
+function viewOrder() {
+  const t = T(), o = S.orders[S.cur];
+  if (!o) return `${header(t.track, 'goTrack')}<div class="wrap"><div class="card mut">…</div></div>`;
+  const stepIdx = { awaiting_payment: -1, received: 0, preparing: 1, ready: 2, collected: 3 }[o.status] ?? -1;
+  const steps = `<div class="steps">${[0, 1, 2].map((i) => `<i class="${stepIdx >= i ? 'on' : ''}"></i>`).join('')}</div>`;
+  let hero = '';
+  if (o.status === 'ready') hero = `<div class="card" style="background:var(--green);color:#fff;border:0"><div class="mut" style="color:#D6EEE7">${t.st_ready}</div><div class="big disp num">${esc(o.number)}</div><b style="font-size:18px">${o.table ? t.toTable(esc(o.table)) : t.pickup}</b>${o.table ? '' : `<span style="font-size:13px">${t.stays}</span>`}</div>`;
+  else if (o.status === 'cancelled') hero = `<div class="card"><b>${t.st_cancelled}</b><span class="mut num">${esc(o.number)}</span>${o.refunds.some((r) => r.method === 'credit' && r.status === 'done') ? `<span>${t.credit(o.refunds.filter((r) => r.method === 'credit' && r.status === 'done').reduce((s, r) => s + r.amount, 0))}</span>` : ''}</div>`;
+  else if (o.status === 'collected') hero = `<div class="card"><b>${t.st_collected}</b><span class="mut num">${esc(o.number)}</span></div>`;
+  else if (o.status === 'awaiting_payment') {
+    const left = o.expiresAt ? Math.max(0, Math.ceil((o.expiresAt - Date.now()) / 60000)) : null;
+    hero = `<div class="card"><div class="mut">${t.st_awaiting}</div><div class="big disp num">${esc(o.number)}</div>
+      ${o.payMethod === 'counter' && !o.pendingPayment ? `<b>${t.showNumber(`<span class="num">${esc(o.number)}</span>`)}</b>` : ''}
+      <span class="mut">${t.unpaidNote}${left !== null ? ` · ${t.payBy} <span class="num">${left}</span> min` : ''}</span>
+      <div class="row"><span class="sp mut">${t.due}</span><b>${money(o.due)}</b></div>
+      ${S.cafe?.paymentMethods.length ? `<button class="btn pri block" data-a="payNow" data-t="${esc(o.token)}">${t.payOnline}</button>` : ''}</div>`;
+  } else { const m = minsLeft(o); hero = `<div class="card"><div class="mut">${statusLabel(o)}</div><div class="big disp num">${esc(o.number)}</div><b style="font-size:18px">${m && m > 0 ? t.minLeft(m) : t.almost}</b>${o.table ? `<span class="mut">${t.table(esc(o.table))}</span>` : ''}</div>`; }
+  return `${header(t.track, 'goTrack')}<div class="wrap">${S.err ? `<div class="banner" style="background:var(--red-l);color:#7C2D12"><span>${esc(S.err)}</span></div>` : ''}${hero}
+    ${['received', 'preparing', 'ready'].includes(o.status) ? steps : ''}
+    <div class="card">${o.lines.map((l) => `<div class="row"><div class="sp"><b>${l.qty}× ${esc(nm(l))}</b><div class="mut">${esc(orderLineDesc(l))}</div></div>${money(l.unitPrice * l.qty)}</div>`).join('')}
+      <div class="row"><b class="sp">${t.total}</b><b>${money(o.total)}</b></div></div>
+    ${o.customerCanEdit && !S.confirmCancel ? `<div class="row"><button class="btn sp" data-a="editOrder" data-t="${esc(o.token)}">${t.edit}</button><button class="btn dng sp" data-a="askCancel">${t.cancel}</button></div>` : ''}
+    ${S.confirmCancel ? `<div class="card"><span>${t.confirmCancel}</span><div class="row"><button class="btn sp" data-a="keep">${t.keep}</button><button class="btn dng sp" data-a="doCancel" data-t="${esc(o.token)}">${t.yesCancel}</button></div></div>` : ''}
+    ${o.status === 'preparing' ? `<div class="card mut">${t.atCounter}</div>` : ''}
+    ${!S.online ? `<div class="banner" style="background:var(--amber);color:var(--amber-t)"><span>${t.lowSignal}</span></div>` : ''}
+  </div>`;
+}
+
+function viewTrack() {
+  const t = T();
+  const all = liveOrders();
+  const act = all.filter(isActive), past = all.filter((o) => !isActive(o));
+  const row = (o) => `<button class="card" data-a="openOrder" data-t="${esc(o.token)}" style="text-align:start;cursor:pointer"><div class="row"><b class="sp num">${esc(o.number)}</b><span style="font-weight:600;color:${o.status === 'ready' ? 'var(--green)' : 'inherit'}">${statusLabel(o)}</span></div><div class="mut">${o.lines.map((l) => `${l.qty}× ${esc(nm(l))}`).join(', ')}</div><div class="row"><span class="sp mut">${t.total}</span>${money(o.total)}</div></button>`;
+  return `${header(t.track, 'goMenu')}<div class="wrap">${all.length ? '' : `<div class="card mut">${t.none}</div>`}
+    ${act.length ? `<b>${t.active}</b>${act.map(row).join('')}` : ''}${past.length ? `<b>${t.past}</b>${past.map(row).join('')}` : ''}</div>`;
+}
+
+/* ---------- render ---------- */
+let focusKey = null;
+function render() {
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = S.lang === 'ur' ? 'rtl' : 'ltr';
+  $app.className = S.lang === 'ur' ? 'ur' : '';
+  const ae = document.activeElement;
+  focusKey = ae && ae.dataset && ae.dataset.in ? { k: ae.dataset.in, s: ae.selectionStart } : null;
+  let html;
+  if (S.cafeErr) html = `<div class="wrap"><div class="card"><b>${T().notFound}</b></div></div>`;
+  else if (!S.cafe) html = `<div class="wrap"><div class="card mut">…</div></div>`;
+  else if (S.screen === 'customize' && S.item) html = viewCustomize();
+  else if (S.screen === 'cart') html = viewCart();
+  else if (S.screen === 'pay' && S.payUi) html = viewPay();
+  else if (S.screen === 'order') html = viewOrder();
+  else if (S.screen === 'track') html = viewTrack();
+  else html = viewMenu();
+  $app.innerHTML = html + (S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : '');
+  if (focusKey) { const el = $app.querySelector(`[data-in="${focusKey.k}"]`); if (el) { el.focus(); try { el.setSelectionRange(focusKey.s, focusKey.s); } catch {} } }
+}
+
+/* ---------- actions ---------- */
+const go = (screen, extra = {}) => { S.err = null; S.confirmCancel = false; setState({ screen, ...extra }); window.scrollTo(0, 0); };
+async function loadCredit() {
+  const ph = S.phone.replace(/[\s-]/g, '');
+  if (!/^(\+?92|0)?3\d{9}$/.test(ph)) { S.credit = 0; S.useCredit = false; return; }
+  try { S.credit = (await api('GET', `/api/cafes/${slug}/credit?phone=${encodeURIComponent(ph)}`)).credit; } catch { S.credit = 0; }
+  if (!S.credit) S.useCredit = false;
+}
+function openItem(id) {
+  const item = S.cafe.menu.find((m) => m.id === Number(id));
+  if (!item) return;
+  go('customize', { item, draft: { qty: 1, options: defaults(item) } });
+}
+function linesForApi() { return S.cart.map((l) => ({ itemId: l.itemId, qty: l.qty, options: l.options })); }
+
+async function place() {
+  S.err = null; S.busy = true; render();
+  store.set('cq.phone', S.phone); store.set('cq.name', S.name);
+  try {
+    const o = await api('POST', `/api/cafes/${slug}/orders`, { phone: S.phone, name: S.name, lang: S.lang, table: S.table || undefined, payMethod: S.method === 'counter' ? 'counter' : 'online', lines: linesForApi(), useCredit: S.useCredit });
+    S.cart = []; persistCart(); S.useCredit = false;
+    remember(o.token);
+    S.orders[o.token] = o;
+    S.busy = false;
+    if (S.method !== 'counter' && o.status === 'awaiting_payment') { go('pay', { cur: o.token, payUi: { token: o.token, method: S.method, wallet: S.phone } }); }
+    else go('order', { cur: o.token });
+    refresh();
+  } catch (e) {
+    S.busy = false; S.err = e.message;
+    if (e.code === 'cafe_closed' || e.code === 'cafe_offline' || e.code === 'item_unavailable') await loadCafe();
+    render();
+  }
+}
+async function startPay() {
+  const p = S.payUi; S.err = null; S.busy = true; render();
+  try {
+    const r = await api('POST', `/api/orders/${p.token}/pay`, { provider: p.method, walletNumber: p.wallet });
+    S.payUi = { ...p, instructions: r.instructions, paymentId: r.paymentId };
+  } catch (e) { S.err = e.message; }
+  S.busy = false; render();
+}
+
+document.addEventListener('click', async (ev) => {
+  const el = ev.target.closest('[data-a]');
+  if (!el) return;
+  const a = el.dataset.a;
+  if (a === 'credit') { S.useCredit = el.checked; render(); return; }
+  switch (a) {
+    case 'lang': S.lang = S.lang === 'ur' ? 'en' : 'ur'; store.set('cq.lang', S.lang); render(); break;
+    case 'wifi': setState({ wifiOpen: !S.wifiOpen }); break;
+    case 'cat': setState({ cat: el.dataset.k }); break;
+    case 'open': openItem(el.dataset.i); break;
+    case 'closeItem': go('menu'); break;
+    case 'opt': S.draft.options[el.dataset.g] = el.dataset.c; render(); break;
+    case 'dq': S.draft.qty = Math.min(20, Math.max(1, S.draft.qty + Number(el.dataset.d))); render(); break;
+    case 'addLine': {
+      const it = S.item, d = S.draft, key = it.id + JSON.stringify(d.options);
+      const ex = S.cart.find((l) => l.key === key);
+      if (ex) ex.qty = Math.min(20, ex.qty + d.qty);
+      else S.cart.push({ key, itemId: it.id, name: it.name, nameUr: it.nameUr, qty: d.qty, options: d.options, unit: unitPrice(it, d.options), desc: lineDesc(it, d.options, S.lang) });
+      persistCart(); go('menu'); toast(S.lang === 'ur' ? 'آرڈر میں شامل ہو گیا' : 'Added to your order'); break;
+    }
+    case 'goCart': await loadCredit(); go('cart'); break;
+    case 'goMenu': go('menu', { editing: null }); break;
+    case 'goTrack': await refresh(); go('track'); break;
+    case 'openOrder': case 'openOrderBack': go('order', { cur: el.dataset.t || S.cur }); break;
+    case 'cq': { const l = S.cart[Number(el.dataset.i)]; l.qty = Math.min(20, Math.max(1, l.qty + Number(el.dataset.d))); persistCart(); render(); break; }
+    case 'rm': S.cart.splice(Number(el.dataset.i), 1); persistCart(); render(); break;
+    case 'notTable': try { sessionStorage.removeItem('cq.table.' + slug); } catch {} S.table = null; go('menu'); break;
+    case 'method': S.method = el.dataset.m; render(); break;
+    case 'place': place(); break;
+    case 'payNow': go('pay', { cur: el.dataset.t, payUi: { token: el.dataset.t, method: S.cafe.paymentMethods[0]?.id, wallet: S.phone } }); break;
+    case 'startPay': startPay(); break;
+    case 'sim': try { await api('POST', `/api/sandbox/payments/${S.payUi.paymentId}/complete`, { outcome: el.dataset.o }); await refresh(); if (el.dataset.o === 'success') go('order', { cur: S.payUi.token }); else { S.err = S.lang === 'ur' ? 'ادائیگی ناکام ہوئی۔ دوبارہ کوشش کریں۔' : 'Payment failed. Please try again.'; S.payUi = { ...S.payUi, instructions: null }; render(); } } catch (e) { S.err = e.message; render(); } break;
+    case 'askCancel': setState({ confirmCancel: true }); break;
+    case 'keep': setState({ confirmCancel: false }); break;
+    case 'doCancel': try { await api('POST', `/api/orders/${el.dataset.t}/cancel`); S.confirmCancel = false; await refresh(); } catch (e) { S.confirmCancel = false; S.err = e.message; await refresh(); } break;
+    case 'editOrder': {
+      const o = S.orders[el.dataset.t];
+      S.cart = o.lines.map((l) => { const item = S.cafe.menu.find((m) => m.id === l.itemId); return { key: l.itemId + JSON.stringify(l.options), itemId: l.itemId, name: l.name, nameUr: l.nameUr, qty: l.qty, options: l.options, unit: item ? unitPrice(item, l.options) : l.unitPrice, desc: item ? lineDesc(item, l.options, S.lang) : '' }; });
+      go('cart', { editing: o.token }); break;
+    }
+    case 'cancelEdit': S.cart = []; persistCart(); go('order', { cur: S.editing, editing: null }); break;
+    case 'saveEdit': {
+      S.busy = true; S.err = null; render();
+      try { const o = await api('PUT', `/api/orders/${S.editing}/lines`, { lines: linesForApi() }); S.orders[o.token] = o; const tok = S.editing; S.cart = []; persistCart(); S.busy = false; go('order', { cur: tok, editing: null }); refresh(); }
+      catch (e) { S.busy = false; S.err = e.message; render(); }
+      break;
+    }
+  }
+});
+document.addEventListener('change', (ev) => { const el = ev.target; if (el.dataset && el.dataset.a === 'credit') { S.useCredit = el.checked; render(); } });
+document.addEventListener('input', (ev) => {
+  const k = ev.target.dataset && ev.target.dataset.in;
+  if (!k) return;
+  if (k === 'phone') { S.phone = ev.target.value; clearTimeout(S._ct); S._ct = setTimeout(async () => { await loadCredit(); render(); }, 400); const btn = $app.querySelector('[data-a="place"]'); if (btn) btn.disabled = !(S.cart.length && accepting() && /^(\+?92|0)?3\d{9}$/.test(S.phone.replace(/[\s-]/g, ''))); }
+  if (k === 'name') S.name = ev.target.value;
+  if (k === 'wallet') S.payUi.wallet = ev.target.value;
+});
+
+/* ---------- boot ---------- */
+(async function boot() {
+  await refresh();
+  S.method = S.cafe?.paymentMethods[0] ? S.cafe.paymentMethods[0].id : 'counter';
+  listen();
+  if (S.phone) loadCredit();
+  render();
+  setInterval(refresh, 12000);                 // also detects the café going offline (no event is sent for that)
+  setInterval(() => { if (S.screen === 'order' || S.screen === 'track' || S.screen === 'menu') render(); }, 30000);
+})();
+</script>
+</body>
+</html>

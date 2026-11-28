@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F6F5C">
+<title>Café dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F4;--ink:#1B1F1D;--mut:#5B6460;--line:#D5DAD4;--card:#FFFFFF;--green:#1F6F5C;--green-d:#1F5A4B;--green-l:#E3F0EC;--amber:#FDF1D8;--amber-t:#7A4A00;--red:#C2410C;--red-l:#FBE7DF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);font-size:15px}
+button,input,select{font-family:inherit;font-size:15px}
+.disp{font-family:'Bricolage Grotesque','DM Sans',sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}
+.sp{flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:1400px;margin:0 auto}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.dng{color:var(--red);border-color:#E6B8A5}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sim{border-style:dashed;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:26px;font-family:'Bricolage Grotesque',sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start}
+.col{background:#ECEFEA;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:120px}
+.col h3{margin:2px 4px;font-size:14px;display:flex;justify-content:space-between}
+.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.order .no{font-weight:700;font-size:20px;font-family:'Bricolage Grotesque',sans-serif}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--amber);color:var(--amber-t)}
+.badge.red{background:var(--red-l);color:var(--red)}
+.badge.g{background:var(--green-l);color:var(--green-d)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{min-height:44px;padding:0 16px;border:0;background:var(--card);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--green);color:#fff}
+.banner{padding:14px;border-radius:16px;background:var(--amber);color:var(--amber-t)}
+.banner.red{background:var(--red-l);color:var(--red)}
+.banner ol{margin:6px 0 0;padding-inline-start:20px}
+input.f,select.f{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+input.f:focus,select.f:focus{outline:2px solid var(--green);border-color:var(--green)}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;z-index:9}
+.login{max-width:380px;margin:12vh auto;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+@media (max-width:640px){main{padding:10px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { h, api, rs, store, clock } from './common.js';
+
+const params = new URLSearchParams(location.search);
+const slug = params.get('cafe') || store.get('dash.cafe', 'demo');
+let DEMO = false;
+const S = {
+  token: store.get('dash.token', null), me: null, cafe: null, tab: 'orders', orders: [], refunds: [], audit: [], summary: null,
+  offline: false, toast: null, busyMin: 10, pauseMsg: '', find: '', found: null, panel: null, panelData: {}, walk: { lines: [], phone: '', name: '' }, loginErr: '',
+};
+const roles = { barista: ['orders', 'stock'], cashier: ['orders', 'counter', 'refunds'], owner: ['orders', 'counter', 'stock', 'refunds', 'activity'] };
+const tabNames = { orders: 'Orders', counter: 'Counter', stock: 'Stock', refunds: 'Refunds', activity: 'Activity & settings' };
+const can = (...r) => S.me && r.includes(S.me.role);
+const REASONS = ['Customer changed mind', 'Wrong item', 'Out of stock', 'Duplicate order', 'Other'];
+
+const flash = (m) => { S.toast = m; render(); setTimeout(() => { S.toast = null; render(); }, 2600); };
+async function call(method, path, body) {
+  try {
+    const r = await api(method, path, body, S.token);
+    S.offline = false;
+    return r;
+  } catch (e) {
+    if (e.code === 'network') { S.offline = true; render(); }
+    else if (e.status === 401 && path !== '/api/staff/login') { signOut(false); }
+    throw e;
+  }
+}
+const act = async (fn, okMsg) => { try { const r = await fn(); if (okMsg) flash(okMsg); await refresh(); return r; } catch (e) { if (e.code !== 'network') flash(e.message); return null; } };
+
+async function refresh() {
+  if (!S.token) return;
+  try {
+    const me = await call('GET', '/api/staff/me');
+    S.me = { name: me.name, role: me.role }; S.cafe = me.cafe;
+    S.orders = (await call('GET', '/api/staff/orders')).orders;
+    if (can('cashier', 'owner')) S.refunds = (await call('GET', '/api/staff/refunds')).refunds;
+    if (S.tab === 'activity' && can('owner')) { S.audit = (await call('GET', '/api/staff/audit')).entries; S.summary = await call('GET', '/api/staff/summary'); }
+  } catch {}
+  render();
+}
+let es;
+function connect() {
+  if (es) es.close();
+  if (!S.token || !window.EventSource) return;
+  es = new EventSource('/api/staff/events?access_token=' + encodeURIComponent(S.token));
+  es.onmessage = () => refresh();
+}
+async function beat() { if (S.token) { try { await call('POST', '/api/staff/heartbeat', {}); if (!S.offline) { /* ok */ } } catch {} } }
+function signOut(callServer = true) {
+  if (callServer && S.token) call('POST', '/api/staff/logout', {}).catch(() => {});
+  S.token = null; S.me = null; store.set('dash.token', null); if (es) es.close(); render();
+}
+async function login(name, pin) {
+  try {
+    const r = await api('POST', '/api/staff/login', { cafe: slug, name, pin });
+    S.token = r.token; S.loginErr = ''; store.set('dash.token', r.token); store.set('dash.cafe', slug);
+    S.tab = 'orders'; connect(); await beat(); await refresh();
+  } catch (e) { S.loginErr = e.message; render(); }
+}
+
+// ---------- helpers ----------
+const mins = (ms) => Math.max(0, Math.round((Date.now() - ms) / 60000));
+const itemsText = (o) => o.lines.map((l) => `${l.qty}× ${l.name}${l.optionLabels.length ? ' (' + l.optionLabels.map((x) => x.en).join(', ') + ')' : ''}`).join(', ');
+const by = (st) => S.orders.filter((o) => o.status === st);
+
+// ---------- order cards ----------
+function orderCard(o) {
+  const kids = [
+    h('div', { class: 'row' }, h('span', { class: 'no' }, o.number), o.table && h('span', { class: 'badge g' }, 'Table ' + o.table),
+      h('span', { class: 'sp' }), h('b', null, rs(o.total))),
+    h('div', { class: 'mut' }, [o.name, o.phoneMasked || o.phone, o.payMethod === 'counter' ? 'pays at counter' : 'online'].filter(Boolean).join(' · ')),
+    h('div', null, itemsText(o)),
+  ];
+  const btns = [];
+  if (o.status === 'awaiting_payment') {
+    const left = Math.max(0, Math.round((o.expiresAt - Date.now()) / 60000));
+    kids.push(h('div', { class: 'badge' }, `Waiting for payment · cancels in ${left} min`));
+    if (can('cashier', 'owner')) {
+      btns.push(h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/mark-paid`, { method: 'cash' }), o.number + ' paid in cash') }, 'Paid · Cash'));
+      btns.push(h('button', { class: 'btn sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/mark-paid`, { method: 'card' }), o.number + ' paid by card') }, 'Paid · Card'));
+    }
+  } else if (o.status === 'received') {
+    btns.push(h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/advance`, { action: 'start' })) }, 'Start preparing'));
+  } else if (o.status === 'preparing') {
+    kids.push(h('div', { class: 'mut' }, `Started ${mins(o.preparingAt)} min ago · promised ~${o.estMins} min`));
+    btns.push(h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/advance`, { action: 'ready' }), o.number + ' ready, customer alerted') }, 'Mark ready'));
+  } else if (o.status === 'ready') {
+    const w = mins(o.readyAt);
+    kids.push(h('div', { class: 'row' }, h('span', { class: 'badge ' + (w >= 10 ? 'red' : 'g') }, w >= 10 ? `WAITING LONG · ${w} min` : `Waiting ${w} min`),
+      o.remindedAt && h('span', { class: 'mut' }, 'Reminded ' + clock(o.remindedAt))));
+    btns.push(h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/advance`, { action: 'collect' }), o.number + ' collected') }, 'Collected'));
+    btns.push(h('button', { class: 'btn sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/remind`, {}), 'Reminder sent') }, 'Remind customer'));
+  }
+  if (btns.length) kids.push(h('div', { class: 'row' }, btns));
+  if (can('cashier', 'owner') && o.status !== 'awaiting_payment') kids.push(h('button', { class: 'btn sm', onclick: () => { S.tab = 'counter'; S.find = o.number; findOrder(); } }, 'Counter tools'));
+  return h('div', { class: 'order' }, kids);
+}
+
+function statusCard() {
+  const c = S.cafe;
+  const set = (status) => act(() => call('PUT', '/api/staff/cafe/status', { status, busyExtraMin: S.busyMin, pauseMessage: S.pauseMsg }), 'Online ordering: ' + status);
+  const cur = c.status === 'offline' && !S.offline ? 'offline' : c.status;
+  return h('div', { class: 'card' },
+    h('div', { class: 'row' }, h('b', null, 'Online ordering'), h('span', { class: 'mut' }, `Customers see ~${c.waitMins} min`)),
+    h('div', { class: 'seg' }, ['open', 'busy', 'closed'].map((s) => h('button', { class: cur === s ? 'on' : '', disabled: c.status === 'offline' && false, onclick: () => set(s) }, s === 'open' ? 'Open' : s === 'busy' ? 'Busy' : 'Paused'))),
+    cur === 'busy' && h('div', { class: 'row' }, h('span', null, 'Add to wait:'),
+      h('button', { class: 'btn sm', onclick: () => { S.busyMin = Math.max(5, S.busyMin - 5); set('busy'); } }, '−5'), h('b', null, `+${S.busyMin} min`),
+      h('button', { class: 'btn sm', onclick: () => { S.busyMin = Math.min(30, S.busyMin + 5); set('busy'); } }, '+5')),
+    DEMO && h('div', { class: 'row' }, h('button', { class: 'btn sm sim', onclick: () => set('offline') }, 'Demo: simulate internet outage'), h('button', { class: 'btn sm sim', onclick: () => set('open') }, 'Demo: connection restored')),
+    (cur === 'closed' || cur === 'offline') && h('div', { class: 'row' }, h('span', { class: 'mut' }, 'Message shown to customers:'),
+      ['Closed for now', 'On a short break, back soon', 'Too busy, please order at the counter'].map((m) => h('button', { class: 'btn sm' + (c.pauseMessage === m ? ' pri' : ''), onclick: () => { S.pauseMsg = m; set(cur); } }, m))),
+  );
+}
+
+function ordersTab() {
+  const ready = by('ready').sort((a, b) => a.readyAt - b.readyAt);
+  const col = (title, list, sub) => h('div', { class: 'col' }, h('h3', null, h('span', null, title), h('span', { class: 'mut' }, list.length)), sub && h('div', { class: 'mut', style: 'padding:0 4px' }, sub), list.map(orderCard));
+  return [
+    h('div', { class: 'stats' },
+      h('div', { class: 'stat' }, h('b', null, by('received').length), 'Waiting to start'),
+      h('div', { class: 'stat' }, h('b', null, by('preparing').length), 'Preparing'),
+      h('div', { class: 'stat' }, h('b', null, ready.length), 'Ready at counter'),
+      h('div', { class: 'stat' }, h('b', null, S.cafe.status === 'closed' ? 'Paused' : '~' + S.cafe.waitMins + ' min'), 'Customer wait')),
+    statusCard(),
+    h('div', { class: 'cols' },
+      col('Unpaid', by('awaiting_payment'), 'Not started until paid'),
+      col('New · paid', by('received')), col('Preparing', by('preparing')),
+      col('Ready', ready, 'Held at the pickup counter until collected')),
+  ];
+}
+
+// ---------- counter tab ----------
+async function findOrder() {
+  S.found = null;
+  const r = await act(() => call('GET', '/api/staff/orders/find?number=' + encodeURIComponent(S.find)));
+  if (r) { S.found = r; S.panel = null; S.panelData = { lines: r.lines.map((l) => ({ itemId: l.itemId, options: l.options, qty: l.qty, name: l.name })) }; }
+  render();
+}
+function foundCard(o) {
+  const refundable = o.paid;
+  const panel = S.panel;
+  const body = [];
+  if (panel === 'cancel') {
+    const big = refundable > 1000 && !can('owner');
+    body.push(h('div', { class: 'row' }, h('select', { class: 'f', id: 'cr' }, REASONS.map((r) => h('option', null, r))),
+      h('button', { class: 'btn dng', onclick: async () => { const r = await act(() => call('POST', `/api/staff/orders/${o.id}/cancel`, { reason: document.getElementById('cr').value })); if (r) { S.found = r.order; S.panel = null; flash(r.refund ? `Cancelled. Refund Rs. ${r.refund.amount} (${r.refund.method}, ${r.refund.status.replace('_', ' ')})` : 'Cancelled'); } render(); } }, 'Confirm cancel')));
+    if (refundable > 0) body.push(h('div', { class: 'mut' }, `Refund Rs. ${refundable} as ${o.refunds.length ? '' : 'cash if paid in cash, otherwise credit on next order'}.${big ? ' Over Rs. 1,000 needs the owner to approve before it is paid out.' : ''}`));
+  } else if (panel === 'change') {
+    const d = S.panelData;
+    body.push(h('table', null, d.lines.map((l, i) => h('tr', null, h('td', null, l.name), h('td', null,
+      h('button', { class: 'btn sm', onclick: () => { l.qty = Math.max(0, l.qty - 1); render(); } }, '−'), ' ', h('b', null, l.qty), ' ',
+      h('button', { class: 'btn sm', onclick: () => { l.qty = Math.min(20, l.qty + 1); render(); } }, '+'))))));
+    body.push(h('div', { class: 'row' }, o.status !== 'awaiting_payment' && h('select', { class: 'f', id: 'collect' }, ['cash', 'card', 'other'].map((m) => h('option', { value: m }, 'If more is due, collected by ' + m))),
+      h('button', { class: 'btn pri', onclick: async () => {
+        const lines = d.lines.filter((l) => l.qty > 0).map((l) => ({ itemId: l.itemId, options: l.options, qty: l.qty }));
+        if (!lines.length) return flash('Cancel the order instead of removing every item.');
+        const r = await act(() => call('PUT', `/api/staff/orders/${o.id}/lines`, { lines, collect: document.getElementById('collect')?.value }), 'Order changed');
+        if (r) { S.found = r; S.panel = null; } render(); } }, 'Save change')));
+  } else if (panel === 'remake') {
+    body.push(h('div', { class: 'row' }, h('select', { class: 'f', id: 'rr' }, ['Too cold', 'Wrong drink', 'Quality issue', 'Spilled'].map((r) => h('option', null, r))),
+      h('button', { class: 'btn pri', onclick: async () => { const r = await act(() => call('POST', `/api/staff/orders/${o.id}/remake`, { reason: document.getElementById('rr').value }), 'Sent back to the barista'); if (r) { S.found = r; S.panel = null; } render(); } }, 'Remake')));
+  }
+  const open = ['awaiting_payment', 'received', 'preparing', 'ready'].includes(o.status);
+  return h('div', { class: 'card' },
+    h('div', { class: 'row' }, h('b', { class: 'disp', style: 'font-size:22px' }, o.number), h('span', { class: 'badge g' }, o.status.replace('_', ' ')), h('span', { class: 'sp' }), h('b', null, rs(o.total))),
+    h('div', { class: 'mut' }, [o.name, o.phone, `paid ${rs(o.paid)}`].filter(Boolean).join(' · ')), h('div', null, itemsText(o)),
+    h('div', { class: 'row' },
+      open && h('button', { class: 'btn dng sm', onclick: () => { S.panel = 'cancel'; render(); } }, 'Cancel order'),
+      ['awaiting_payment', 'received', 'preparing'].includes(o.status) && h('button', { class: 'btn sm', onclick: () => { S.panel = 'change'; render(); } }, 'Change order'),
+      ['preparing', 'ready', 'collected'].includes(o.status) && h('button', { class: 'btn sm', onclick: () => { S.panel = 'remake'; render(); } }, 'Remake')),
+    body);
+}
+function walkInCard() {
+  const w = S.walk;
+  const items = S.cafeMenu || [];
+  const subtotal = w.lines.reduce((s, l) => s + l.price * l.qty, 0);
+  const place = async (payNow) => {
+    const r = await act(() => call('POST', '/api/staff/orders', { lines: w.lines.map((l) => ({ itemId: l.itemId, qty: l.qty, options: {} })), phone: w.phone || undefined, name: w.name || undefined, payNow }), 'Order created');
+    if (r) { S.walk = { lines: [], phone: '', name: '' }; flash(`${r.number} created${payNow ? ' and paid' : ', unpaid'}`); } render();
+  };
+  return h('div', { class: 'card' }, h('b', null, 'New order for a customer'), h('div', { class: 'mut' }, 'Uses default options. Works even when online ordering is paused.'),
+    h('div', { class: 'menu-grid' }, items.filter((i) => i.available).map((i) => h('button', { class: 'btn sm', onclick: () => { const e = w.lines.find((l) => l.itemId === i.id); if (e) e.qty++; else w.lines.push({ itemId: i.id, name: i.name, qty: 1, price: i.basePrice }); render(); } }, `${i.name} · ${i.basePrice}`))),
+    w.lines.map((l) => h('div', { class: 'row' }, h('span', null, `${l.qty}× ${l.name}`), h('button', { class: 'btn sm', onclick: () => { l.qty--; if (l.qty <= 0) w.lines.splice(w.lines.indexOf(l), 1); render(); } }, '−'))),
+    h('div', { class: 'row' }, h('input', { class: 'f', placeholder: 'Phone for alerts (optional)', value: w.phone, oninput: (e) => { w.phone = e.target.value; } }), h('input', { class: 'f', placeholder: 'Name (optional)', value: w.name, oninput: (e) => { w.name = e.target.value; } })),
+    h('div', { class: 'row' }, h('span', { class: 'mut' }, `Subtotal Rs. ${subtotal} + tax`), h('span', { class: 'sp' }),
+      h('button', { class: 'btn pri', disabled: !w.lines.length, onclick: () => place('cash') }, 'Paid · Cash'), h('button', { class: 'btn', disabled: !w.lines.length, onclick: () => place('card') }, 'Paid · Card'), h('button', { class: 'btn', disabled: !w.lines.length, onclick: () => place(undefined) }, 'Pay later')));
+}
+function counterTab() {
+  return h('div', { class: 'grid2' },
+    h('div', { style: 'display:flex;flex-direction:column;gap:14px' },
+      h('div', { class: 'card' }, h('b', null, 'Find an order'), h('div', { class: 'mut' }, 'Counter handles changes, cancellations after preparing starts, and remakes.'),
+        h('div', { class: 'row' }, h('input', { class: 'f', id: 'findNo', placeholder: 'Order number, e.g. A-24', value: S.find, oninput: (e) => { S.find = e.target.value; }, onkeydown: (e) => { if (e.key === 'Enter') findOrder(); } }), h('button', { class: 'btn pri', onclick: findOrder }, 'Find'))),
+      S.found && foundCard(S.found)),
+    walkInCard());
+}
+
+// ---------- stock, refunds, activity ----------
+function stockTab() {
+  const cats = [...new Set((S.cafeMenu || []).map((i) => i.category))];
+  return cats.map((c) => h('div', { class: 'card' }, h('b', null, c), (S.cafeMenu || []).filter((i) => i.category === c).map((i) =>
+    h('div', { class: 'row' }, h('span', null, i.name), h('span', { class: 'sp' }), h('span', { class: 'badge ' + (i.available ? 'g' : 'red') }, i.available ? 'Available' : 'Sold out'),
+      h('button', { class: 'btn sm', onclick: async () => { await act(() => call('PUT', `/api/staff/menu/${i.id}/available`, { available: !i.available }), `${i.name} ${i.available ? 'sold out' : 'available'}`); await loadMenu(); render(); } }, i.available ? 'Mark sold out' : 'Mark available')))));
+}
+function refundsTab() {
+  const pend = S.refunds.filter((r) => r.status === 'pending_approval'), due = S.refunds.filter((r) => r.status === 'due'), rest = S.refunds.filter((r) => !['pending_approval', 'due'].includes(r.status));
+  const line = (r, extra) => h('div', { class: 'row' }, h('b', null, r.order), h('span', null, rs(r.amount)), h('span', { class: 'mut' }, `${r.method} · ${r.reason || ''} · by ${r.requestedBy}`), h('span', { class: 'sp' }), extra);
+  return [
+    h('div', { class: 'card' }, h('b', null, 'Waiting for owner approval'), !pend.length && h('div', { class: 'mut' }, 'Nothing waiting.'),
+      pend.map((r) => line(r, can('owner') ? [h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/refunds/${r.id}/approve`, {}), 'Refund approved') }, 'Approve'), h('button', { class: 'btn dng sm', onclick: () => act(() => call('POST', `/api/staff/refunds/${r.id}/reject`, {}), 'Refund rejected') }, 'Reject')] : h('span', { class: 'badge' }, 'Owner must approve')))),
+    h('div', { class: 'card' }, h('b', null, 'Cash to hand back'), !due.length && h('div', { class: 'mut' }, 'Nothing to hand back.'),
+      due.map((r) => line(r, h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/refunds/${r.id}/settle`, {}), 'Marked as handed over') }, 'Handed over')))),
+    h('div', { class: 'card' }, h('b', null, 'Recent refunds'), rest.slice(0, 15).map((r) => line(r, h('span', { class: 'badge' }, r.status)))),
+  ];
+}
+function activityTab() {
+  const s = S.summary;
+  return [
+    s && h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', null, s.orders), 'Paid orders today'), h('div', { class: 'stat' }, h('b', null, rs(s.revenue)), 'Revenue today'), h('div', { class: 'stat' }, h('b', null, s.cancelled), 'Cancelled'),
+      Object.entries(s.byProvider).filter(([k]) => k !== 'credit').map(([k, v]) => h('div', { class: 'stat' }, h('b', null, rs(v)), k.replace('counter_', 'counter ')))),
+    h('div', { class: 'grid2' },
+      h('div', { class: 'card' }, h('b', null, 'Settings'),
+        h('div', { class: 'row' }, h('span', null, 'Service:'), h('select', { class: 'f', id: 'svc', onchange: (e) => act(() => call('PUT', '/api/staff/cafe', { serviceMode: e.target.value }), 'Saved') }, ['counter', 'table'].map((m) => h('option', { value: m, selected: S.cafe.serviceMode === m }, m === 'counter' ? 'Pickup at counter' : 'Delivered to table')))),
+        h('div', { class: 'mut' }, 'Payment methods customers can use:'),
+        ['raast', 'jazzcash', 'easypaisa', 'card'].map((m) => { const on = S.cafe.paymentMethods.some((x) => x.id === m); return h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: on, onchange: (e) => { const cur = S.cafe.paymentMethods.map((x) => x.id).filter((x) => x !== m); if (e.target.checked) cur.push(m); act(() => call('PUT', '/api/staff/cafe', { paymentMethods: cur }), 'Saved'); } }), m);
+        })),
+      h('div', { class: 'card' }, h('b', null, 'Activity log'), h('table', null, S.audit.slice(0, 40).map((a) => h('tr', null, h('td', { class: 'mut' }, clock(a.at)), h('td', null, a.text), h('td', { class: 'mut' }, a.actor)))))),
+  ];
+}
+
+// ---------- shell ----------
+function loginView() {
+  return h('div', { class: 'login' }, h('h1', { class: 'disp' }, 'Café dashboard'), h('div', { class: 'mut' }, 'Café: ' + slug),
+    h('input', { class: 'f', id: 'ln', placeholder: 'Your name', autocomplete: 'username' }),
+    h('input', { class: 'f', id: 'lp', placeholder: '6-digit PIN', type: 'password', inputmode: 'numeric', maxlength: 6, autocomplete: 'current-password', onkeydown: (e) => { if (e.key === 'Enter') document.getElementById('lb').click(); } }),
+    S.loginErr && h('div', { class: 'banner red' }, S.loginErr),
+    h('button', { class: 'btn pri', id: 'lb', onclick: () => login(document.getElementById('ln').value, document.getElementById('lp').value) }, 'Sign in'));
+}
+function outageBanner() {
+  return h('div', { class: 'banner red' }, h('b', null, 'This tablet cannot reach the system (internet outage)'),
+    h('ol', null, h('li', null, 'Take orders at the counter on paper and collect payment as usual.'),
+      h('li', null, 'Orders customers already paid for are safe in the queue; they appear here when the connection returns.'),
+      h('li', null, 'Customers cannot place new online orders while this tablet is offline.'),
+      h('li', null, 'Alerts may be delayed: call out order numbers.'),
+      h('li', null, 'When back online, re-enter paper orders with “New order for a customer” (Counter tab).')));
+}
+function render() {
+  const app = document.getElementById('app');
+  if (!S.token || !S.me || !S.cafe) { app.replaceChildren(loginView()); return; }
+  const tabs = roles[S.me.role];
+  if (!tabs.includes(S.tab)) S.tab = 'orders';
+  const body = { orders: ordersTab, counter: counterTab, stock: stockTab, refunds: refundsTab, activity: activityTab }[S.tab]();
+  const pending = S.refunds.filter((r) => r.status === 'pending_approval').length;
+  app.replaceChildren(
+    h('header', null, h('h1', { class: 'disp' }, S.cafe.name), h('nav', null, tabs.map((t) => h('button', { class: 'tab' + (S.tab === t ? ' on' : ''), onclick: async () => { S.tab = t; if (t === 'stock' || t === 'counter') await loadMenu(); if (t === 'activity') { S.audit = (await call('GET', '/api/staff/audit')).entries; S.summary = await call('GET', '/api/staff/summary'); } render(); } }, tabNames[t] + (t === 'refunds' && pending ? ` (${pending})` : '')))),
+      h('span', { class: 'sp' }), DEMO && can('owner') && h('button', { class: 'btn sm sim', onclick: async () => { if (confirm('Reset the demo? This clears all orders.')) await act(() => call('POST', '/api/demo/reset', {}), 'Demo reset'); } }, 'Reset demo'),
+      h('span', { class: 'mut' }, `${S.me.name} · ${S.me.role}`), h('button', { class: 'btn sm', onclick: () => signOut() }, 'Sign out')),
+    h('main', null, (S.offline || S.cafe.status === 'offline') && outageBanner(), body),
+    S.toast && h('div', { class: 'toast' }, S.toast));
+}
+async function loadMenu() { try { S.cafeMenu = (await api('GET', `/api/cafes/${slug}`)).menu; } catch {} }
+
+api('GET', '/api/config').then((c) => { DEMO = Boolean(c.demo); render(); }).catch(() => {});
+if (S.token) { connect(); loadMenu().then(() => beat()).then(refresh); } else render();
+setInterval(beat, 15000);
+setInterval(() => { if (S.token) refresh(); }, 20000);
+setInterval(() => { if (S.token && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'SELECT') render(); }, 30000);
+</script>
+</body>
+</html>

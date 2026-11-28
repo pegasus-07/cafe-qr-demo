@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Demo phone inbox</title>
+<style>
+body{margin:0;background:#ECE5DD;font-family:system-ui,sans-serif;color:#1B1F1D}
+header{background:#1F6F5C;color:#fff;padding:14px 16px;font-weight:700}
+header small{display:block;font-weight:400;opacity:.85;margin-top:2px}
+main{max-width:520px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 1px rgba(0,0,0,.1);line-height:1.45}
+.m.sms{background:#E8F0FE}
+.meta{font-size:12px;color:#5B6460;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.empty{color:#5B6460;text-align:center;padding:30px 0}
+</style></head><body>
+<header>Demo phone inbox<small>Shows the WhatsApp / SMS alerts the system would send. Nothing is sent to a real phone.</small></header>
+<main id="m"><div class="empty">No messages yet. Place an order and pay.</div></main>
+<script>
+const box = document.getElementById('m');
+async function tick() {
+  try {
+    const r = await fetch('/api/demo/messages'); const { messages } = await r.json();
+    box.replaceChildren(...(messages.length ? messages.map((x) => {
+      const d = document.createElement('div'); d.className = 'm ' + (x.channel === 'sms' ? 'sms' : '');
+      const meta = document.createElement('div'); meta.className = 'meta';
+      const a = document.createElement('span'); a.textContent = (x.channel === 'sms' ? 'SMS' : 'WhatsApp') + ' → ' + x.to_phone + (x.status === 'failed' ? ' (failed, sent by SMS instead)' : '');
+      const t = document.createElement('span'); t.textContent = new Date(x.at).toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+      meta.append(a, t);
+      const b = document.createElement('div'); b.textContent = x.body; b.dir = 'auto';
+      d.append(meta, b); return d;
+    }) : [Object.assign(document.createElement('div'), { className: 'empty', textContent: 'No messages yet. Place an order and pay.' })]));
+  } catch {}
+}
+tick(); setInterval(tick, 2000);
+</script></body></html>
