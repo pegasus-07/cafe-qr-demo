@@ -8,53 +8,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F7F4;--ink:#1B1F1D;--mut:#5B6460;--line:#D5DAD4;--card:#FFFFFF;--green:#1F6F5C;--green-d:#1F5A4B;--green-l:#E3F0EC;--amber:#FDF1D8;--amber-t:#7A4A00;--red:#C2410C;--red-l:#FBE7DF}
+
+:root{--bg:#FBF7F0;--ink:#241A13;--mut:#7A6E65;--line:#E8DFD2;--card:#FFFFFF;--green:#1F6F5C;--green-d:#174F42;--green-l:#E4F1EC;--brown:#4A2C1A;--caramel:#B7793F;--cream:#F3EADB;--amber:#FDF1D8;--amber-t:#7A4A00;--red:#C2410C;--red-l:#FBE7DF;--sh:0 1px 2px rgba(74,44,26,.06),0 8px 22px rgba(74,44,26,.07)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);font-size:15px}
 button,input,select{font-family:inherit;font-size:15px}
 .disp{font-family:'Bricolage Grotesque','DM Sans',sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
-header h1{margin:0;font-size:20px}
+header{display:flex;align-items:center;gap:10px;row-gap:8px;padding:10px 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap;box-shadow:0 4px 18px rgba(74,44,26,.05)}
+header h1{margin:0;font-size:18px;white-space:nowrap}
+header .mut{font-size:12px;white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(155deg,#25806A,#174F42);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;flex:none;box-shadow:0 4px 10px rgba(23,79,66,.3)}
 .sp{flex:1}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-.tab{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
-.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:1400px;margin:0 auto}
-.btn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
-.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 13px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;color:var(--brown);transition:background .2s,color .2s}
+.tab.on{background:var(--brown);color:#fff;border-color:var(--brown);box-shadow:0 6px 14px rgba(74,44,26,.25)}
+main{padding:18px;display:flex;flex-direction:column;gap:16px;max-width:1400px;margin:0 auto}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,#25806A,var(--green));border-color:var(--green-d);color:#fff;box-shadow:0 6px 14px rgba(31,111,92,.25)}
 .btn.dng{color:var(--red);border-color:#E6B8A5}
-.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.btn.sim{border-style:dashed;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn.sim{border-style:dashed;color:var(--mut);background:transparent;box-shadow:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mut{color:var(--mut);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.stat b{display:block;font-size:26px;font-family:'Bricolage Grotesque',sans-serif}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start}
-.col{background:#ECEFEA;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:120px}
-.col h3{margin:2px 4px;font-size:14px;display:flex;justify-content:space-between}
-.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.order .no{font-weight:700;font-size:20px;font-family:'Bricolage Grotesque',sans-serif}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--amber);color:var(--amber-t)}
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh);color:var(--mut);font-size:13px;font-weight:500}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}
+.si{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.si.amber{background:#FBE9CF;color:#9A5B0E}.si.brown{background:#F3E4D3;color:#7A4A22}.si.green{background:var(--green-l);color:var(--green-d)}.si.blue{background:#DCEDF0;color:#2C6B7A}
+/* order columns */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.col{background:#F3ECDF;border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:130px;border-top:5px solid var(--line)}
+.col.c-unpaid{border-top-color:#E0A93B}.col.c-new{border-top-color:#2C6B7A}.col.c-prep{border-top-color:var(--caramel)}.col.c-ready{border-top-color:var(--green)}
+.col h3{margin:2px 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.col h3 .mut{background:#fff;border-radius:12px;padding:2px 10px;font-weight:700;color:var(--brown)}
+.order{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--sh);border-inline-start:5px solid var(--line)}
+.order.st-awaiting_payment{border-inline-start-color:#E0A93B}.order.st-received{border-inline-start-color:#2C6B7A}.order.st-preparing{border-inline-start-color:var(--caramel)}.order.st-ready{border-inline-start-color:var(--green)}
+.order .no{font-weight:700;font-size:26px;font-family:'Bricolage Grotesque',sans-serif;color:var(--brown);line-height:1}
+.order .btn.pri{min-height:46px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--amber);color:var(--amber-t)}
 .badge.red{background:var(--red-l);color:var(--red)}
 .badge.g{background:var(--green-l);color:var(--green-d)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.seg button{min-height:44px;padding:0 16px;border:0;background:var(--card);font-weight:600;cursor:pointer}
-.seg button.on{background:var(--green);color:#fff}
-.banner{padding:14px;border-radius:16px;background:var(--amber);color:var(--amber-t)}
+/* online ordering control */
+.seg{align-self:flex-start;display:inline-flex;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;padding:3px;gap:3px}
+.seg button{min-height:42px;padding:0 20px;border:0;border-radius:20px;background:transparent;font-weight:600;cursor:pointer;color:var(--brown)}
+.seg button.on{color:#fff;background:var(--green)}
+.seg button.on.s-busy{background:#D08A1E}.seg button.on.s-closed{background:var(--red)}
+.banner{padding:16px;border-radius:20px;background:var(--amber);color:var(--amber-t);border:1px solid rgba(0,0,0,.06)}
 .banner.red{background:var(--red-l);color:var(--red)}
-.banner ol{margin:6px 0 0;padding-inline-start:20px}
-input.f,select.f{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
-input.f:focus,select.f:focus{outline:2px solid var(--green);border-color:var(--green)}
+.banner ol{margin:8px 0 0;padding-inline-start:22px;line-height:1.6}
+input.f,select.f{min-height:46px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+input.f:focus,select.f:focus{outline:3px solid rgba(31,111,92,.25);border-color:var(--green)}
 table{border-collapse:collapse;width:100%}
-td,th{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;z-index:9}
-.login{max-width:380px;margin:12vh auto;padding:0 16px;display:flex;flex-direction:column;gap:12px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-@media (max-width:640px){main{padding:10px}}
+td,th{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td,table>tr:nth-child(even) td{background:#FCFAF5}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--brown);color:#fff;padding:12px 20px;border-radius:24px;z-index:9;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.login{max-width:400px;margin:10vh auto;padding:28px 24px;display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 50px rgba(74,44,26,.12)}
+.login .logo{width:56px;height:56px;border-radius:18px;font-size:26px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+@media (max-width:640px){main{padding:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -65,6 +83,20 @@ import { h, api, rs, store, clock } from './common.js';
 const params = new URLSearchParams(location.search);
 const slug = params.get('cafe') || store.get('dash.cafe', 'demo');
 let DEMO = false;
+const IC = {
+  inbox: ['M4 13l2-8h12l2 8', 'M4 13v6h16v-6', 'M4 13h5a3 3 0 0 0 6 0h5'],
+  cup: ['M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9z', 'M16 10h1.5a2.5 2.5 0 0 1 0 5H16', 'M8 3.5c0 1.4 1.5 1.4 1.5 2.8', 'M12 3.5c0 1.4 1.5 1.4 1.5 2.8'],
+  bell: ['M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z', 'M10 21a2 2 0 0 0 4 0'],
+  clock: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 7v5l3 2'],
+};
+function icon(k, size = 22) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = document.createElementNS(ns, 'svg');
+  for (const [a, v] of Object.entries({ viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) el.setAttribute(a, v);
+  for (const d of IC[k]) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); el.append(p); }
+  return el;
+}
+const stat = (ic, cls, value, label) => h('div', { class: 'stat' }, h('span', { class: 'si ' + cls }, icon(ic)), h('div', null, h('b', null, value), label));
 const S = {
   token: store.get('dash.token', null), me: null, cafe: null, tab: 'orders', orders: [], refunds: [], audit: [], summary: null,
   offline: false, toast: null, busyMin: 10, pauseMsg: '', find: '', found: null, panel: null, panelData: {}, walk: { lines: [], phone: '', name: '' }, loginErr: '',
@@ -141,6 +173,7 @@ function orderCard(o) {
       btns.push(h('button', { class: 'btn sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/mark-paid`, { method: 'card' }), o.number + ' paid by card') }, 'Paid · Card'));
     }
   } else if (o.status === 'received') {
+    if (o.paidAt) kids.push(h('div', { class: 'mut' }, `Paid ${mins(o.paidAt)} min ago`));
     btns.push(h('button', { class: 'btn pri sm', onclick: () => act(() => call('POST', `/api/staff/orders/${o.id}/advance`, { action: 'start' })) }, 'Start preparing'));
   } else if (o.status === 'preparing') {
     kids.push(h('div', { class: 'mut' }, `Started ${mins(o.preparingAt)} min ago · promised ~${o.estMins} min`));
@@ -154,7 +187,7 @@ function orderCard(o) {
   }
   if (btns.length) kids.push(h('div', { class: 'row' }, btns));
   if (can('cashier', 'owner') && o.status !== 'awaiting_payment') kids.push(h('button', { class: 'btn sm', onclick: () => { S.tab = 'counter'; S.find = o.number; findOrder(); } }, 'Counter tools'));
-  return h('div', { class: 'order' }, kids);
+  return h('div', { class: 'order st-' + o.status }, kids);
 }
 
 function statusCard() {
@@ -163,7 +196,7 @@ function statusCard() {
   const cur = c.status === 'offline' && !S.offline ? 'offline' : c.status;
   return h('div', { class: 'card' },
     h('div', { class: 'row' }, h('b', null, 'Online ordering'), h('span', { class: 'mut' }, `Customers see ~${c.waitMins} min`)),
-    h('div', { class: 'seg' }, ['open', 'busy', 'closed'].map((s) => h('button', { class: cur === s ? 'on' : '', disabled: c.status === 'offline' && false, onclick: () => set(s) }, s === 'open' ? 'Open' : s === 'busy' ? 'Busy' : 'Paused'))),
+    h('div', { class: 'seg' }, ['open', 'busy', 'closed'].map((s) => h('button', { class: cur === s ? 'on s-' + s : '', onclick: () => set(s) }, s === 'open' ? 'Open' : s === 'busy' ? 'Busy' : 'Paused'))),
     cur === 'busy' && h('div', { class: 'row' }, h('span', null, 'Add to wait:'),
       h('button', { class: 'btn sm', onclick: () => { S.busyMin = Math.max(5, S.busyMin - 5); set('busy'); } }, '−5'), h('b', null, `+${S.busyMin} min`),
       h('button', { class: 'btn sm', onclick: () => { S.busyMin = Math.min(30, S.busyMin + 5); set('busy'); } }, '+5')),
@@ -175,18 +208,18 @@ function statusCard() {
 
 function ordersTab() {
   const ready = by('ready').sort((a, b) => a.readyAt - b.readyAt);
-  const col = (title, list, sub) => h('div', { class: 'col' }, h('h3', null, h('span', null, title), h('span', { class: 'mut' }, list.length)), sub && h('div', { class: 'mut', style: 'padding:0 4px' }, sub), list.map(orderCard));
+  const col = (title, list, sub, cls) => h('div', { class: 'col ' + cls }, h('h3', null, h('span', null, title), h('span', { class: 'mut' }, list.length)), sub && h('div', { class: 'mut', style: 'padding:0 4px' }, sub), list.map(orderCard));
   return [
     h('div', { class: 'stats' },
-      h('div', { class: 'stat' }, h('b', null, by('received').length), 'Waiting to start'),
-      h('div', { class: 'stat' }, h('b', null, by('preparing').length), 'Preparing'),
-      h('div', { class: 'stat' }, h('b', null, ready.length), 'Ready at counter'),
-      h('div', { class: 'stat' }, h('b', null, S.cafe.status === 'closed' ? 'Paused' : '~' + S.cafe.waitMins + ' min'), 'Customer wait')),
+      stat('inbox', 'blue', by('received').length, 'Waiting to start'),
+      stat('cup', 'brown', by('preparing').length, 'Preparing'),
+      stat('bell', 'green', ready.length, 'Ready at counter'),
+      stat('clock', 'amber', S.cafe.status === 'closed' ? 'Paused' : '~' + S.cafe.waitMins + ' min', 'Customer wait')),
     statusCard(),
     h('div', { class: 'cols' },
-      col('Unpaid', by('awaiting_payment'), 'Not started until paid'),
-      col('New · paid', by('received')), col('Preparing', by('preparing')),
-      col('Ready', ready, 'Held at the pickup counter until collected')),
+      col('Unpaid', by('awaiting_payment'), 'Not started until paid', 'c-unpaid'),
+      col('New · paid', by('received'), null, 'c-new'), col('Preparing', by('preparing'), null, 'c-prep'),
+      col('Ready', ready, 'Held at the pickup counter until collected', 'c-ready')),
   ];
 }
 
@@ -290,7 +323,7 @@ function activityTab() {
 
 // ---------- shell ----------
 function loginView() {
-  return h('div', { class: 'login' }, h('h1', { class: 'disp' }, 'Café dashboard'), h('div', { class: 'mut' }, 'Café: ' + slug),
+  return h('div', { class: 'login' }, h('div', { class: 'logo disp' }, slug[0].toUpperCase()), h('h1', { class: 'disp', style: 'margin:0' }, 'Café dashboard'), h('div', { class: 'mut' }, 'Café: ' + slug),
     h('input', { class: 'f', id: 'ln', placeholder: 'Your name', autocomplete: 'username' }),
     h('input', { class: 'f', id: 'lp', placeholder: '6-digit PIN', type: 'password', inputmode: 'numeric', maxlength: 6, autocomplete: 'current-password', onkeydown: (e) => { if (e.key === 'Enter') document.getElementById('lb').click(); } }),
     S.loginErr && h('div', { class: 'banner red' }, S.loginErr),
@@ -312,7 +345,7 @@ function render() {
   const body = { orders: ordersTab, counter: counterTab, stock: stockTab, refunds: refundsTab, activity: activityTab }[S.tab]();
   const pending = S.refunds.filter((r) => r.status === 'pending_approval').length;
   app.replaceChildren(
-    h('header', null, h('h1', { class: 'disp' }, S.cafe.name), h('nav', null, tabs.map((t) => h('button', { class: 'tab' + (S.tab === t ? ' on' : ''), onclick: async () => { S.tab = t; if (t === 'stock' || t === 'counter') await loadMenu(); if (t === 'activity') { S.audit = (await call('GET', '/api/staff/audit')).entries; S.summary = await call('GET', '/api/staff/summary'); } render(); } }, tabNames[t] + (t === 'refunds' && pending ? ` (${pending})` : '')))),
+    h('header', null, h('div', { class: 'logo disp' }, (S.cafe.name || 'C')[0]), h('h1', { class: 'disp' }, S.cafe.name), h('nav', null, tabs.map((t) => h('button', { class: 'tab' + (S.tab === t ? ' on' : ''), onclick: async () => { S.tab = t; if (t === 'stock' || t === 'counter') await loadMenu(); if (t === 'activity') { S.audit = (await call('GET', '/api/staff/audit')).entries; S.summary = await call('GET', '/api/staff/summary'); } render(); } }, tabNames[t] + (t === 'refunds' && pending ? ` (${pending})` : '')))),
       h('span', { class: 'sp' }), DEMO && can('owner') && h('button', { class: 'btn sm sim', onclick: async () => { if (confirm('Reset the demo? This clears all orders.')) await act(() => call('POST', '/api/demo/reset', {}), 'Demo reset'); } }, 'Reset demo'),
       h('span', { class: 'mut' }, `${S.me.name} · ${S.me.role}`), h('button', { class: 'btn sm', onclick: () => signOut() }, 'Sign out')),
     h('main', null, (S.offline || S.cafe.status === 'offline') && outageBanner(), body),
