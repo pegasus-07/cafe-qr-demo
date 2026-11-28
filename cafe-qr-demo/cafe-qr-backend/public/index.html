@@ -8,58 +8,120 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F7F4;--ink:#1B1F1D;--mut:#5B6460;--line:#D5DAD4;--card:#FFFFFF;--green:#1F6F5C;--green-d:#1F5A4B;--green-l:#E3F0EC;--amber:#FDF1D8;--amber-t:#7A4A00;--red:#C2410C;--red-l:#FBE7DF}
+
+:root{--bg:#FBF7F0;--ink:#241A13;--mut:#7A6E65;--line:#E8DFD2;--card:#FFFFFF;--green:#1F6F5C;--green-d:#174F42;--green-l:#E4F1EC;--brown:#4A2C1A;--caramel:#B7793F;--cream:#F3EADB;--amber:#FDF1D8;--amber-t:#7A4A00;--red:#C2410C;--red-l:#FBE7DF;--sh:0 1px 2px rgba(74,44,26,.06),0 8px 22px rgba(74,44,26,.07)}
 *{box-sizing:border-box}
-body{margin:0;background:#E9ECE7;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;background:#EDE4D6;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
 button,input{font-family:inherit;font-size:16px}
 .disp{font-family:'Bricolage Grotesque','DM Sans',sans-serif}
 .ur,.ur *{font-family:'Noto Naskh Arabic','DM Sans',system-ui,sans-serif !important}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
-#app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
-.wrap{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.ic{flex:none;vertical-align:middle}
+#app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:calc(150px + env(safe-area-inset-bottom));box-shadow:0 0 60px rgba(74,44,26,.14)}
+.wrap{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
 .row{display:flex;align-items:center;gap:10px}
 .sp{flex:1;min-width:0}
-.btn{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
-.btn.dng{color:var(--red);border-color:#E6B8A5}
-.btn.block{width:100%}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
+button{-webkit-tap-highlight-color:transparent}
+.btn{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,#25806A,var(--green));border-color:var(--green-d);color:#fff;box-shadow:0 8px 18px rgba(31,111,92,.28)}
+.btn.dng{color:var(--red);border-color:#E6B8A5;background:#fff}
+.btn.block{width:100%;min-height:52px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
 .ib{width:48px;padding:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;color:var(--brown);transition:background .2s,color .2s}
+.chip.on{background:var(--brown);color:#fff;border-color:var(--brown);box-shadow:0 6px 14px rgba(74,44,26,.25)}
 .mut{color:var(--mut);font-size:13px}
 .h1{font-size:22px;font-weight:700;margin:0}
-.banner{padding:12px 14px;border-radius:16px;display:flex;gap:12px;align-items:flex-start}
-.banner b{font-size:15px;display:block}
-.banner span{font-size:13px;line-height:1.4}
-.item{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.banner{padding:14px 16px;border-radius:18px;display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(0,0,0,.06)}
+.banner b{font-size:15px;display:block;margin-bottom:2px}
+.banner span{font-size:13px;line-height:1.45}
+/* hero + top bar */
+.hero{background:linear-gradient(155deg,#25806A 0%,#174F42 100%);color:#fff;padding:18px 20px 24px;border-radius:0 0 30px 30px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 26px rgba(23,79,66,.25)}
+.hero::before{content:'';position:absolute;inset-inline-end:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset-inline-start:-40px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(183,121,63,.35),transparent 70%);pointer-events:none}
+.hero .row{position:relative;z-index:1}
+.logo{width:48px;height:48px;border-radius:16px;background:var(--cream);color:var(--brown);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.hero .name{font-size:22px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero .tag{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glass{background:rgba(255,255,255,.16) !important;border:1px solid rgba(255,255,255,.32) !important;color:#fff !important;box-shadow:none !important}
+.waitpill{position:relative;z-index:1;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:9px 15px;border-radius:22px;font-weight:600;font-size:14px}
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 20px 4px}
+.topbar .ttl{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .btn.ib,.topbar .btn.sm{box-shadow:var(--sh)}
+/* menu items */
+.item{display:flex;gap:14px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
 .item.off{opacity:.55}
-.price{font-weight:700;white-space:nowrap}
-.bar{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:linear-gradient(to top,var(--bg) 70%,rgba(246,247,244,0))}
-.track{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ink);color:#fff;cursor:pointer;border:0;text-align:start;width:100%}
-.track.ready{background:var(--green)}
-.dot{width:10px;height:10px;border-radius:5px;background:#fff;flex:none}
+.item .nm{font-weight:700;font-size:16px}
+.item .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.item .btn.pri{min-height:44px;padding:0 16px}
+.item .btn.pri::before{content:'+';font-size:20px;line-height:1;font-weight:500}
+.price{font-weight:700;white-space:nowrap;color:var(--brown)}
+.ci{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.ci.big{width:84px;height:84px}
+.ci.coffee{background:#F3E4D3;color:#7A4A22}.ci.cold{background:#DCEDF0;color:#2C6B7A}.ci.tea{background:#E1F0E9;color:#1F5A4B}.ci.bites{background:#FBE9CF;color:#9A5B0E}
+.itempanel{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:22px 16px;border-radius:24px;background:linear-gradient(180deg,var(--cream),#fff);border:1px solid var(--line)}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:linear-gradient(to top,var(--bg) 72%,rgba(251,247,240,0))}
+.track{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:20px;background:var(--brown);color:#fff;cursor:pointer;border:0;text-align:start;width:100%;box-shadow:0 10px 24px rgba(74,44,26,.3)}
+.track.ready{background:linear-gradient(160deg,#25806A,#174F42);box-shadow:0 10px 26px rgba(31,111,92,.4)}
+.dot{width:10px;height:10px;border-radius:5px;background:#fff;flex:none;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
+/* options */
 .opt{display:flex;gap:8px;flex-wrap:wrap}
-.opt button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.opt button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
 .opt button.on{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+.opt button.on::before{content:'✓';margin-inline-end:6px;font-weight:700}
 .qty{display:flex;align-items:center;gap:14px}
-.qty button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
-input.f{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:start}
-input.f:focus{outline:2px solid var(--green);border-color:var(--green)}
+.qty button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;box-shadow:var(--sh)}
+.qty b{min-width:22px;text-align:center}
+input.f{width:100%;min-height:50px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:start}
+input.f:focus{outline:3px solid rgba(31,111,92,.25);border-color:var(--green)}
 label.l{font-size:13px;font-weight:600;color:var(--mut)}
-.steps{display:flex;gap:6px}
-.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
-.steps i.on{background:var(--green)}
-.big{font-size:44px;font-weight:700;line-height:1}
-.pm{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;width:100%;font-weight:600;text-align:start}
+.tot{border-top:1px dashed var(--line);padding-top:12px;font-size:18px}
+.big{font-size:56px;font-weight:700;line-height:1;color:var(--brown)}
+/* payment methods */
+.pm{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border:1.5px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;width:100%;font-weight:600;text-align:start;transition:border-color .15s,background .15s}
 .pm.on{border-color:var(--green);background:var(--green-l)}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:9;max-width:90%}
-.sandbox{border:1.5px dashed #9AA39E;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
-.qr{font:12px/1.4 monospace;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;direction:ltr;text-align:left}
+.pm::after{content:'';flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.pm.on::after{border-color:var(--green);background:radial-gradient(var(--green) 0 45%,#fff 50%)}
+.pmi{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex:none;background:var(--brown)}
+.pmi-raast{background:#1E6F9F}.pmi-jazzcash{background:#C2410C}.pmi-easypaisa{background:#2E8B57}.pmi-card{background:#3B3B4F}.pmi-counter{background:var(--caramel)}
+.paysum{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.paysum .amt{font-size:34px;font-weight:700;color:var(--brown);line-height:1.1}
+.secure{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green-d);background:var(--green-l);padding:6px 10px;border-radius:14px}
+/* order status */
+.status-hero{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)}
+.eta{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:#F8E7D0;color:#7A4A00;font-weight:700;font-size:14px}
+.ready-hero{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#2A8A72,#145143);box-shadow:0 14px 34px rgba(31,111,92,.38)}
+.ready-hero::before{content:'';position:absolute;inset-inline-end:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%)}
+.ready-hero::after{content:'';position:absolute;inset-inline-start:24px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(183,121,63,.45),transparent 70%)}
+.ready-hero>*{position:relative;z-index:1}
+.ready-hero .big{color:#fff;font-size:64px}
+.ready-hero .rl{font-size:13px;letter-spacing:.4px;color:#D6EEE7;font-weight:600}
+.ready-hero .rt{font-size:19px}
+.ready-hero .rs{font-size:13px;opacity:.92;line-height:1.45}
+.chk{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.stepper{display:flex;padding:6px 4px 2px}
+.stp{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;font-size:12px;font-weight:600;color:var(--mut);text-align:center}
+.stp i{width:32px;height:32px;border-radius:50%;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;position:relative;z-index:1}
+.stp+.stp::before{content:'';position:absolute;top:15px;inset-inline-end:50%;width:100%;height:3px;background:var(--line);z-index:0}
+.stp.done i{background:var(--green)}
+.stp.done,.stp.cur{color:var(--ink)}
+.stp.done+.stp::before,.stp.cur::before{background:var(--green)}
+.stp.cur i{background:#fff;color:var(--green);border:3px solid var(--green);animation:pulse 1.8s ease-in-out infinite}
+.pill{padding:4px 11px;border-radius:12px;font-size:12px;font-weight:700;background:#EFE8DC;color:var(--brown);white-space:nowrap}
+.pill.ready{background:var(--green);color:#fff}.pill.cancelled{background:var(--red-l);color:var(--red)}.pill.awaiting_payment{background:var(--amber);color:var(--amber-t)}
+.toast{position:fixed;top:36px;left:50%;transform:translateX(-50%);background:var(--brown);color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;font-weight:600;z-index:9;max-width:90%;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.sandbox{border:1.5px dashed #B5A794;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.qr{font:12px/1.4 monospace;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;direction:ltr;text-align:left}
 .ur .qr{direction:ltr}
 .flip{display:inline-block}.ur .flip{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -101,7 +163,7 @@ const STR = {
     closedT: 'Ordering is paused', closedB: 'Please order at the counter.', offT: 'Online ordering is unavailable', offB: 'The café can’t receive online orders right now. Please order at the counter.', busyT: 'We’re busy right now', busyB: (m) => `Orders are taking about ${m} min longer than usual.`,
     wifi: 'Need Wi-Fi? Free for customers.', show: 'Show', hide: 'Hide', network: 'Network', password: 'Password',
     orders: (n) => `${n} orders`, preparingMin: (m) => `Preparing · ~${m} min`, notFound: 'Café not found.', retry: 'Try again', lang: 'اردو', lowSignal: 'You seem to be offline. Reconnect to keep tracking.',
-    refunds: 'Refund', due: 'Still to pay', paid: 'Paid',
+    refunds: 'Refund', due: 'Still to pay', paid: 'Paid', secure: 'Secure payment', stPaid: 'Paid', stPrep: 'Preparing',
   },
   ur: {
     track: 'میرے آرڈر', menu: 'مینو', all: 'سب', add: 'شامل کریں', soldOut: 'ختم ہو گیا', wait: (m) => `تقریباً ${m} منٹ میں تیار`, cart: 'آپ کا آرڈر', viewCart: 'آرڈر دیکھیں',
@@ -120,7 +182,7 @@ const STR = {
     closedT: 'آرڈرنگ عارضی طور پر بند ہے', closedB: 'براہ کرم کاؤنٹر پر آرڈر دیں۔', offT: 'آن لائن آرڈرنگ دستیاب نہیں', offB: 'کیفے اس وقت آن لائن آرڈر وصول نہیں کر سکتا۔ براہ کرم کاؤنٹر پر آرڈر دیں۔', busyT: 'ابھی رش ہے', busyB: (m) => `آرڈرز میں معمول سے تقریباً ${m} منٹ زیادہ لگ رہے ہیں۔`,
     wifi: 'وائی فائی چاہیے؟ گاہکوں کے لیے مفت۔', show: 'دکھائیں', hide: 'چھپائیں', network: 'نیٹ ورک', password: 'پاس ورڈ',
     orders: (n) => `${n} آرڈر`, preparingMin: (m) => `تیار ہو رہا ہے · ~${m} منٹ`, notFound: 'کیفے نہیں ملا۔', retry: 'دوبارہ کوشش کریں', lang: 'English', lowSignal: 'آپ آف لائن لگتے ہیں۔ ٹریکنگ جاری رکھنے کے لیے دوبارہ جڑیں۔',
-    refunds: 'رقم واپسی', due: 'ادا کرنا باقی', paid: 'ادا شدہ',
+    refunds: 'رقم واپسی', due: 'ادا کرنا باقی', paid: 'ادا شدہ', secure: 'محفوظ ادائیگی', stPaid: 'ادا شدہ', stPrep: 'تیاری',
   },
 };
 const OPT_UR = {};  // option labels come from the server (labelUr)
@@ -194,6 +256,23 @@ const lineDesc = (item, opts, lang) => item.options.map((g) => { const ch = g.ch
 const orderLineDesc = (l) => (l.optionLabels || []).map((x) => (S.lang === 'ur' && x.ur) || x.en).join(' · ');
 const accepting = () => S.cafe && S.cafe.acceptingOrders;
 
+/* ---------- icons (inline SVG) ---------- */
+const ICON = {
+  coffee: '<path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.4 1.5 1.4 1.5 2.8M12 3.5c0 1.4 1.5 1.4 1.5 2.8"/>',
+  cold: '<path d="M6 7h12l-1.5 12a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 7z"/><path d="M13 7l2-4h3"/><path d="M8.3 12h7.4"/>',
+  tea: '<path d="M4 10h13v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M3 21h15"/>',
+  bites: '<path d="M5 12a7 7 0 0 1 14 0H5z"/><path d="M6 12l1.2 8h9.6L18 12"/><path d="M10 12l.5 8M14 12l-.5 8"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cash: '<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+};
+const svg = (k, size = 20) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const catKey = (c) => { const s = String(c || '').toLowerCase(); return /cold|iced/.test(s) ? 'cold' : /tea|chai/.test(s) ? 'tea' : /bite|food|snack|dessert|bake|sandwich/.test(s) ? 'bites' : 'coffee'; };
+
 /* ---------- views ---------- */
 function banner() {
   const c = S.cafe, t = T();
@@ -213,12 +292,16 @@ function wifiBox() {
 function header(title, back) {
   const t = T();
   const unread = liveOrders().some((o) => isActive(o));
-  return `<div class="wrap" style="padding-bottom:4px"><div class="row">
-    ${back ? `<button class="btn ib" data-a="${back}" aria-label="${t.back}"><span class="flip">←</span></button>` : `<div class="disp" style="width:40px;height:40px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none">${esc((S.cafe?.name || 'C')[0])}</div>`}
-    <div class="sp"><div class="disp" style="font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title ?? S.cafe?.name ?? '')}</div>${back ? '' : `<div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(S.cafe?.tagline || '')}</div>`}</div>
-    <button class="btn" data-a="lang" style="padding:0 14px">🌐 ${t.lang}</button>
-    <button class="btn ib" data-a="goTrack" aria-label="${t.track}" style="position:relative">🧾${unread ? '<i style="position:absolute;top:8px;inset-inline-end:8px;width:11px;height:11px;border-radius:6px;background:var(--red);border:2px solid #fff"></i>' : ''}</button>
-  </div></div>`;
+  const track = (cls) => `<button class="btn ib ${cls}" data-a="goTrack" aria-label="${t.track}" style="position:relative">${svg('receipt', 22)}${unread ? '<i style="position:absolute;top:9px;inset-inline-end:9px;width:11px;height:11px;border-radius:6px;background:#F97316;border:2px solid #fff"></i>' : ''}</button>`;
+  const lang = (cls) => `<button class="btn ${cls}" data-a="lang" style="padding:0 14px">${svg('globe', 18)} ${t.lang}</button>`;
+  if (back) {
+    return `<div class="topbar"><button class="btn ib" data-a="${back}" aria-label="${t.back}"><span class="flip">←</span></button>
+      <div class="sp disp ttl">${esc(title ?? S.cafe?.name ?? '')}</div>${lang('')}${track('')}</div>`;
+  }
+  return `<div class="hero"><div class="row"><div class="logo disp">${esc((S.cafe?.name || 'C')[0])}</div>
+      <div class="sp"><div class="disp name">${esc(title ?? S.cafe?.name ?? '')}</div><div class="tag">${esc(S.cafe?.tagline || '')}</div></div>
+      ${lang('glass')}${track('glass')}</div>
+    ${accepting() ? `<div class="waitpill">${svg('clock', 18)} ${esc(t.wait(S.cafe.waitMins))}</div>` : ''}</div>`;
 }
 const statusLabel = (o) => ({ awaiting_payment: T().st_awaiting, received: T().st_received, preparing: T().st_preparing, ready: T().st_ready, collected: T().st_collected, cancelled: T().st_cancelled }[o.status]);
 function minsLeft(o) { if (!o.etaAt) return null; const m = Math.ceil((o.etaAt - Date.now()) / 60000); return m; }
@@ -247,7 +330,7 @@ function viewMenu() {
   <div class="wrap">${banner()}${tableMissing ? `<div class="banner" style="background:var(--amber);color:var(--amber-t)"><span>${t.tableNeeded}</span></div>` : ''}${wifiBox()}
     ${c.serviceMode === 'table' && S.table ? `<div class="mut"><b>${t.table(esc(S.table))}</b></div>` : ''}
     <div class="chips">${cats.map((k) => `<button class="chip ${S.cat === k ? 'on' : ''}" data-a="cat" data-k="${esc(k)}">${k === 'all' ? t.all : esc(k)}</button>`).join('')}</div>
-    ${items.map((m) => { const off = !m.available || !accepting() || tableMissing; return `<div class="item ${off ? 'off' : ''}"><div class="sp"><div style="font-weight:700">${esc(nm(m))}</div><div class="mut">${esc((S.lang === 'ur' && m.descriptionUr) || m.description || '')}</div><div class="price" style="margin-top:4px">${money(m.basePrice)}</div></div>
+    ${items.map((m) => { const off = !m.available || !accepting() || tableMissing; const ck = catKey(m.category); return `<div class="item ${off ? 'off' : ''}"><div class="ci ${ck}">${svg(ck, 26)}</div><div class="sp"><div class="nm">${esc(nm(m))}</div><div class="mut desc">${esc((S.lang === 'ur' && m.descriptionUr) || m.description || '')}</div><div class="price" style="margin-top:4px">${money(m.basePrice)}</div></div>
       ${!m.available ? `<span class="mut">${t.soldOut}</span>` : `<button class="btn pri" data-a="open" data-i="${m.id}" ${off ? 'disabled' : ''}>${t.add}</button>`}</div>`; }).join('')}
   </div>
   <div class="bar">${trackingBar()}${n && accepting() ? `<button class="btn pri block" data-a="goCart" style="justify-content:space-between;padding:0 20px"><span>${t.viewCart} · ${n}</span>${money(cartSub() + cartTax())}</button>` : ''}</div>`;
@@ -257,7 +340,7 @@ function viewCustomize() {
   const t = T(), it = S.item, d = S.draft;
   const unit = unitPrice(it, d.options);
   return `${header(nm(it), 'closeItem')}
-  <div class="wrap"><div class="mut">${esc((S.lang === 'ur' && it.descriptionUr) || it.description || '')}</div>
+  <div class="wrap"><div class="itempanel"><div class="ci big ${catKey(it.category)}">${svg(catKey(it.category), 40)}</div><div class="mut" style="font-size:14px">${esc((S.lang === 'ur' && it.descriptionUr) || it.description || '')}</div></div>
     ${it.options.map((g) => `<div class="card"><b>${esc((S.lang === 'ur' && g.label_ur) || g.label)}</b><div class="opt">${g.choices.map((ch) => `<button class="${d.options[g.key] === ch.key ? 'on' : ''}" data-a="opt" data-g="${esc(g.key)}" data-c="${esc(ch.key)}">${esc((S.lang === 'ur' && ch.label_ur) || ch.label)}${ch.delta ? ` <span class="num">${ch.delta > 0 ? '+' : '−'}${Math.abs(ch.delta)}</span>` : ''}</button>`).join('')}</div></div>`).join('')}
     <div class="card"><div class="row"><b class="sp">${t.qty}</b><div class="qty"><button data-a="dq" data-d="-1" aria-label="−">−</button><b class="num">${d.qty}</b><button data-a="dq" data-d="1" aria-label="+">+</button></div></div></div>
   </div>
@@ -280,13 +363,13 @@ function viewCart() {
     ${S.cart.length ? S.cart.map((l, i) => `<div class="card"><div class="row"><div class="sp"><b>${esc(nm(l))}</b><div class="mut">${esc(l.desc)}</div></div><div>${money(l.unit * l.qty)}</div></div>
       <div class="row"><div class="qty"><button data-a="cq" data-i="${i}" data-d="-1">−</button><b class="num">${l.qty}</b><button data-a="cq" data-i="${i}" data-d="1">+</button></div><span class="sp"></span><button class="btn" data-a="rm" data-i="${i}" style="min-height:40px">✕</button></div></div>`).join('')
       : `<div class="card mut">${t.empty}</div>`}
-    ${S.cart.length ? `<div class="card"><div class="row"><span class="sp mut">${t.subtotal}</span>${money(sub)}</div><div class="row"><span class="sp mut">${t.tax} (${Math.round(c.taxRate * 100)}%)</span>${money(tax)}</div><div class="row"><b class="sp">${t.total}</b><b>${money(sub + tax)}</b></div></div>` : ''}
+    ${S.cart.length ? `<div class="card"><div class="row"><span class="sp mut">${t.subtotal}</span>${money(sub)}</div><div class="row"><span class="sp mut">${t.tax} (${Math.round(c.taxRate * 100)}%)</span>${money(tax)}</div><div class="row tot"><b class="sp">${t.total}</b><b>${money(sub + tax)}</b></div></div>` : ''}
     ${c.serviceMode === 'table' ? `<div class="card"><div class="row"><b class="sp">${S.table ? t.table(esc(S.table)) : t.tableNeeded}</b>${S.table ? `<button class="btn" data-a="notTable" style="min-height:40px">${t.notTable}</button>` : ''}</div></div>` : ''}
     ${!editing && S.cart.length ? `<div class="card"><label class="l" for="ph">${t.phone}</label><input id="ph" class="f" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" value="${esc(S.phone)}" data-in="phone"><span class="mut">${t.phoneHint}</span>
         <label class="l" for="nm">${t.name}</label><input id="nm" class="f" autocomplete="name" value="${esc(S.name)}" data-in="name" maxlength="40"></div>
       ${S.credit > 0 ? `<label class="card row" style="flex-direction:row;cursor:pointer"><input type="checkbox" data-a="credit" ${S.useCredit ? 'checked' : ''} style="width:22px;height:22px"><span class="sp"><b>${t.useCredit(S.credit)}</b></span></label>` : ''}
-      <div class="card"><b>${t.payOnline}</b>${methods.map((m) => `<button class="pm ${chosen === m.id ? 'on' : ''}" data-a="method" data-m="${m.id}">${esc((S.lang === 'ur' && m.labelUr) || m.label)}</button>`).join('')}
-        <button class="pm ${chosen === 'counter' ? 'on' : ''}" data-a="method" data-m="counter"><span class="sp">${t.payCounter}<div class="mut" style="font-weight:400">${t.payCounterHint}</div></span></button></div>` : ''}
+      <div class="card"><b>${t.payOnline}</b>${methods.map((m) => `<button class="pm ${chosen === m.id ? 'on' : ''}" data-a="method" data-m="${m.id}"><span class="pmi pmi-${esc(m.id)}">${m.id === 'card' ? svg('card', 20) : esc({ raast: 'R', jazzcash: 'JC', easypaisa: 'EP' }[m.id] || (m.label || '?')[0])}</span><span class="sp">${esc((S.lang === 'ur' && m.labelUr) || m.label)}</span></button>`).join('')}
+        <button class="pm ${chosen === 'counter' ? 'on' : ''}" data-a="method" data-m="counter"><span class="pmi pmi-counter">${svg('cash', 20)}</span><span class="sp">${t.payCounter}<div class="mut" style="font-weight:400">${t.payCounterHint}</div></span></button></div>` : ''}
   </div>
   <div class="bar">${S.cart.length ? cta : ''}${editing ? `<button class="btn block" data-a="cancelEdit">${t.back}</button>` : trackingBar()}</div>`;
 }
@@ -297,7 +380,7 @@ function viewPay() {
   const body = !p.instructions ? (p.method === 'jazzcash' || p.method === 'easypaisa'
     ? `<label class="l" for="w">${t.wallet}</label><input id="w" class="f" inputmode="tel" placeholder="03XX XXXXXXX" value="${esc(p.wallet || '')}" data-in="wallet"><span class="mut">${t.walletHint}</span><button class="btn pri block" data-a="startPay" ${S.busy ? 'disabled' : ''}>${t.pay(o.due)}</button>`
     : `<button class="btn pri block" data-a="startPay" ${S.busy ? 'disabled' : ''}>${t.pay(o.due)}</button>`) : instructionsView(p, o);
-  return `${header(t.pay(o.due), 'openOrderBack')}<div class="wrap">${S.err ? `<div class="banner" style="background:var(--red-l);color:#7C2D12"><span>${esc(S.err)}</span></div>` : ''}<div class="card"><div class="row"><b class="sp">${money(o.due)}</b><span class="mut num">${esc(o.number)}</span></div>${body}</div></div>`;
+  return `${header(t.pay(o.due), 'openOrderBack')}<div class="wrap">${S.err ? `<div class="banner" style="background:var(--red-l);color:#7C2D12"><span>${esc(S.err)}</span></div>` : ''}<div class="card"><div class="paysum"><div><div class="mut num">${esc(o.number)}</div><div class="amt disp">${money(o.due)}</div></div><div class="secure">${svg('lock', 15)} ${t.secure}</div></div>${body}</div></div>`;
 }
 function instructionsView(p, o) {
   const t = T(), i = p.instructions;
@@ -317,23 +400,24 @@ function viewOrder() {
   const t = T(), o = S.orders[S.cur];
   if (!o) return `${header(t.track, 'goTrack')}<div class="wrap"><div class="card mut">…</div></div>`;
   const stepIdx = { awaiting_payment: -1, received: 0, preparing: 1, ready: 2, collected: 3 }[o.status] ?? -1;
-  const steps = `<div class="steps">${[0, 1, 2].map((i) => `<i class="${stepIdx >= i ? 'on' : ''}"></i>`).join('')}</div>`;
+  const curStep = o.status === 'ready' ? 3 : 1;
+  const steps = `<div class="stepper">${[t.stPaid, t.stPrep, t.st_ready].map((lb, i) => `<div class="stp ${i < curStep ? 'done' : i === curStep ? 'cur' : ''}"><i>${i < curStep ? svg('check', 16) : i + 1}</i><span>${lb}</span></div>`).join('')}</div>`;
   let hero = '';
-  if (o.status === 'ready') hero = `<div class="card" style="background:var(--green);color:#fff;border:0"><div class="mut" style="color:#D6EEE7">${t.st_ready}</div><div class="big disp num">${esc(o.number)}</div><b style="font-size:18px">${o.table ? t.toTable(esc(o.table)) : t.pickup}</b>${o.table ? '' : `<span style="font-size:13px">${t.stays}</span>`}</div>`;
+  if (o.status === 'ready') hero = `<div class="ready-hero"><div class="chk">${svg('check', 30)}</div><div class="rl">${t.st_ready}</div><div class="big disp num">${esc(o.number)}</div><b class="rt">${o.table ? t.toTable(esc(o.table)) : t.pickup}</b>${o.table ? '' : `<span class="rs">${t.stays}</span>`}</div>`;
   else if (o.status === 'cancelled') hero = `<div class="card"><b>${t.st_cancelled}</b><span class="mut num">${esc(o.number)}</span>${o.refunds.some((r) => r.method === 'credit' && r.status === 'done') ? `<span>${t.credit(o.refunds.filter((r) => r.method === 'credit' && r.status === 'done').reduce((s, r) => s + r.amount, 0))}</span>` : ''}</div>`;
   else if (o.status === 'collected') hero = `<div class="card"><b>${t.st_collected}</b><span class="mut num">${esc(o.number)}</span></div>`;
   else if (o.status === 'awaiting_payment') {
     const left = o.expiresAt ? Math.max(0, Math.ceil((o.expiresAt - Date.now()) / 60000)) : null;
-    hero = `<div class="card"><div class="mut">${t.st_awaiting}</div><div class="big disp num">${esc(o.number)}</div>
+    hero = `<div class="status-hero"><div class="mut">${t.st_awaiting}</div><div class="big disp num">${esc(o.number)}</div>
       ${o.payMethod === 'counter' && !o.pendingPayment ? `<b>${t.showNumber(`<span class="num">${esc(o.number)}</span>`)}</b>` : ''}
       <span class="mut">${t.unpaidNote}${left !== null ? ` · ${t.payBy} <span class="num">${left}</span> min` : ''}</span>
       <div class="row"><span class="sp mut">${t.due}</span><b>${money(o.due)}</b></div>
       ${S.cafe?.paymentMethods.length ? `<button class="btn pri block" data-a="payNow" data-t="${esc(o.token)}">${t.payOnline}</button>` : ''}</div>`;
-  } else { const m = minsLeft(o); hero = `<div class="card"><div class="mut">${statusLabel(o)}</div><div class="big disp num">${esc(o.number)}</div><b style="font-size:18px">${m && m > 0 ? t.minLeft(m) : t.almost}</b>${o.table ? `<span class="mut">${t.table(esc(o.table))}</span>` : ''}</div>`; }
+  } else { const m = minsLeft(o); hero = `<div class="status-hero"><div class="mut">${statusLabel(o)}</div><div class="big disp num">${esc(o.number)}</div><span class="eta">${svg('clock', 16)} ${m && m > 0 ? t.minLeft(m) : t.almost}</span>${o.table ? `<span class="mut">${t.table(esc(o.table))}</span>` : ''}</div>`; }
   return `${header(t.track, 'goTrack')}<div class="wrap">${S.err ? `<div class="banner" style="background:var(--red-l);color:#7C2D12"><span>${esc(S.err)}</span></div>` : ''}${hero}
     ${['received', 'preparing', 'ready'].includes(o.status) ? steps : ''}
     <div class="card">${o.lines.map((l) => `<div class="row"><div class="sp"><b>${l.qty}× ${esc(nm(l))}</b><div class="mut">${esc(orderLineDesc(l))}</div></div>${money(l.unitPrice * l.qty)}</div>`).join('')}
-      <div class="row"><b class="sp">${t.total}</b><b>${money(o.total)}</b></div></div>
+      <div class="row tot"><b class="sp">${t.total}</b><b>${money(o.total)}</b></div></div>
     ${o.customerCanEdit && !S.confirmCancel ? `<div class="row"><button class="btn sp" data-a="editOrder" data-t="${esc(o.token)}">${t.edit}</button><button class="btn dng sp" data-a="askCancel">${t.cancel}</button></div>` : ''}
     ${S.confirmCancel ? `<div class="card"><span>${t.confirmCancel}</span><div class="row"><button class="btn sp" data-a="keep">${t.keep}</button><button class="btn dng sp" data-a="doCancel" data-t="${esc(o.token)}">${t.yesCancel}</button></div></div>` : ''}
     ${o.status === 'preparing' ? `<div class="card mut">${t.atCounter}</div>` : ''}
@@ -345,7 +429,7 @@ function viewTrack() {
   const t = T();
   const all = liveOrders();
   const act = all.filter(isActive), past = all.filter((o) => !isActive(o));
-  const row = (o) => `<button class="card" data-a="openOrder" data-t="${esc(o.token)}" style="text-align:start;cursor:pointer"><div class="row"><b class="sp num">${esc(o.number)}</b><span style="font-weight:600;color:${o.status === 'ready' ? 'var(--green)' : 'inherit'}">${statusLabel(o)}</span></div><div class="mut">${o.lines.map((l) => `${l.qty}× ${esc(nm(l))}`).join(', ')}</div><div class="row"><span class="sp mut">${t.total}</span>${money(o.total)}</div></button>`;
+  const row = (o) => `<button class="card" data-a="openOrder" data-t="${esc(o.token)}" style="text-align:start;cursor:pointer"><div class="row"><b class="sp num">${esc(o.number)}</b><span class="pill ${o.status}">${statusLabel(o)}</span></div><div class="mut">${o.lines.map((l) => `${l.qty}× ${esc(nm(l))}`).join(', ')}</div><div class="row"><span class="sp mut">${t.total}</span>${money(o.total)}</div></button>`;
   return `${header(t.track, 'goMenu')}<div class="wrap">${all.length ? '' : `<div class="card mut">${t.none}</div>`}
     ${act.length ? `<b>${t.active}</b>${act.map(row).join('')}` : ''}${past.length ? `<b>${t.past}</b>${past.map(row).join('')}` : ''}</div>`;
 }
